@@ -1,0 +1,2150 @@
+{
+ "v1_zone_tagestyp": [
+  {
+   "tag": "Samstag",
+   "zone": "west",
+   "effekt": -20.8,
+   "n": 952
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "west",
+   "effekt": -21.1,
+   "n": 1080
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "west",
+   "effekt": -17.4,
+   "n": 1089
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "west",
+   "effekt": -18.9,
+   "n": 4170
+  },
+  {
+   "tag": "Samstag",
+   "zone": "mitte",
+   "effekt": -12.0,
+   "n": 952
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "mitte",
+   "effekt": 0.8,
+   "n": 1080
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "mitte",
+   "effekt": -5.5,
+   "n": 1089
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "mitte",
+   "effekt": -10.5,
+   "n": 4170
+  },
+  {
+   "tag": "Samstag",
+   "zone": "ost",
+   "effekt": -18.7,
+   "n": 952
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "ost",
+   "effekt": -25.0,
+   "n": 1080
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "ost",
+   "effekt": -16.4,
+   "n": 1089
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "ost",
+   "effekt": -16.4,
+   "n": 4170
+  },
+  {
+   "tag": "Samstag",
+   "zone": "alle",
+   "effekt": -18.8,
+   "n": 952
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "alle",
+   "effekt": -21.2,
+   "n": 1080
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "alle",
+   "effekt": -15.1,
+   "n": 1089
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "alle",
+   "effekt": -16.0,
+   "n": 4170
+  }
+ ],
+ "v1_zone_tagestyp_min_hours_2": [
+  {
+   "tag": "Samstag",
+   "zone": "west",
+   "effekt": -19.9,
+   "n": 337
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "west",
+   "effekt": -24.5,
+   "n": 411
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "west",
+   "effekt": -17.5,
+   "n": 828
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "west",
+   "effekt": -18.8,
+   "n": 3951
+  },
+  {
+   "tag": "Samstag",
+   "zone": "mitte",
+   "effekt": -10.6,
+   "n": 337
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "mitte",
+   "effekt": -8.5,
+   "n": 411
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "mitte",
+   "effekt": -10.7,
+   "n": 828
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "mitte",
+   "effekt": -10.5,
+   "n": 3951
+  },
+  {
+   "tag": "Samstag",
+   "zone": "ost",
+   "effekt": -19.1,
+   "n": 337
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "ost",
+   "effekt": -27.8,
+   "n": 411
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "ost",
+   "effekt": -17.0,
+   "n": 828
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "ost",
+   "effekt": -16.1,
+   "n": 3951
+  },
+  {
+   "tag": "Samstag",
+   "zone": "alle",
+   "effekt": -18.3,
+   "n": 337
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "alle",
+   "effekt": -24.6,
+   "n": 411
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "alle",
+   "effekt": -15.9,
+   "n": 828
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "alle",
+   "effekt": -15.9,
+   "n": 3951
+  }
+ ],
+ "v1_standort_tagestyp": [
+  {
+   "L": "Mitte",
+   "tag": "Samstag",
+   "zone": "west",
+   "effekt": -11.9,
+   "n": 360
+  },
+  {
+   "L": "Mitte",
+   "tag": "Sonntag/Feiertag",
+   "zone": "west",
+   "effekt": -9.4,
+   "n": 393
+  },
+  {
+   "L": "Mitte",
+   "tag": "Werktag Schulferien",
+   "zone": "west",
+   "effekt": -6.9,
+   "n": 408
+  },
+  {
+   "L": "Mitte",
+   "tag": "Werktag Schulzeit",
+   "zone": "west",
+   "effekt": -7.9,
+   "n": 1513
+  },
+  {
+   "L": "Nord",
+   "tag": "Samstag",
+   "zone": "west",
+   "effekt": -15.3,
+   "n": 235
+  },
+  {
+   "L": "Nord",
+   "tag": "Sonntag/Feiertag",
+   "zone": "west",
+   "effekt": -22.7,
+   "n": 291
+  },
+  {
+   "L": "Nord",
+   "tag": "Werktag Schulferien",
+   "zone": "west",
+   "effekt": -19.2,
+   "n": 282
+  },
+  {
+   "L": "Nord",
+   "tag": "Werktag Schulzeit",
+   "zone": "west",
+   "effekt": -19.5,
+   "n": 1159
+  },
+  {
+   "L": "Süd",
+   "tag": "Samstag",
+   "zone": "west",
+   "effekt": -33.4,
+   "n": 357
+  },
+  {
+   "L": "Süd",
+   "tag": "Sonntag/Feiertag",
+   "zone": "west",
+   "effekt": -31.6,
+   "n": 396
+  },
+  {
+   "L": "Süd",
+   "tag": "Werktag Schulferien",
+   "zone": "west",
+   "effekt": -26.9,
+   "n": 399
+  },
+  {
+   "L": "Süd",
+   "tag": "Werktag Schulzeit",
+   "zone": "west",
+   "effekt": -29.5,
+   "n": 1498
+  },
+  {
+   "L": "Mitte",
+   "tag": "Samstag",
+   "zone": "mitte",
+   "effekt": -10.0,
+   "n": 360
+  },
+  {
+   "L": "Mitte",
+   "tag": "Sonntag/Feiertag",
+   "zone": "mitte",
+   "effekt": 6.1,
+   "n": 393
+  },
+  {
+   "L": "Mitte",
+   "tag": "Werktag Schulferien",
+   "zone": "mitte",
+   "effekt": 3.4,
+   "n": 408
+  },
+  {
+   "L": "Mitte",
+   "tag": "Werktag Schulzeit",
+   "zone": "mitte",
+   "effekt": -6.9,
+   "n": 1513
+  },
+  {
+   "L": "Nord",
+   "tag": "Samstag",
+   "zone": "mitte",
+   "effekt": -15.8,
+   "n": 235
+  },
+  {
+   "L": "Nord",
+   "tag": "Sonntag/Feiertag",
+   "zone": "mitte",
+   "effekt": -4.8,
+   "n": 291
+  },
+  {
+   "L": "Nord",
+   "tag": "Werktag Schulferien",
+   "zone": "mitte",
+   "effekt": -17.5,
+   "n": 282
+  },
+  {
+   "L": "Nord",
+   "tag": "Werktag Schulzeit",
+   "zone": "mitte",
+   "effekt": -18.4,
+   "n": 1159
+  },
+  {
+   "L": "Süd",
+   "tag": "Samstag",
+   "zone": "mitte",
+   "effekt": -11.6,
+   "n": 357
+  },
+  {
+   "L": "Süd",
+   "tag": "Sonntag/Feiertag",
+   "zone": "mitte",
+   "effekt": -0.5,
+   "n": 396
+  },
+  {
+   "L": "Süd",
+   "tag": "Werktag Schulferien",
+   "zone": "mitte",
+   "effekt": -6.1,
+   "n": 399
+  },
+  {
+   "L": "Süd",
+   "tag": "Werktag Schulzeit",
+   "zone": "mitte",
+   "effekt": -7.8,
+   "n": 1498
+  },
+  {
+   "L": "Mitte",
+   "tag": "Samstag",
+   "zone": "ost",
+   "effekt": -24.1,
+   "n": 360
+  },
+  {
+   "L": "Mitte",
+   "tag": "Sonntag/Feiertag",
+   "zone": "ost",
+   "effekt": -29.6,
+   "n": 393
+  },
+  {
+   "L": "Mitte",
+   "tag": "Werktag Schulferien",
+   "zone": "ost",
+   "effekt": -21.5,
+   "n": 408
+  },
+  {
+   "L": "Mitte",
+   "tag": "Werktag Schulzeit",
+   "zone": "ost",
+   "effekt": -25.0,
+   "n": 1513
+  },
+  {
+   "L": "Nord",
+   "tag": "Samstag",
+   "zone": "ost",
+   "effekt": -7.1,
+   "n": 235
+  },
+  {
+   "L": "Nord",
+   "tag": "Sonntag/Feiertag",
+   "zone": "ost",
+   "effekt": -18.7,
+   "n": 291
+  },
+  {
+   "L": "Nord",
+   "tag": "Werktag Schulferien",
+   "zone": "ost",
+   "effekt": -10.4,
+   "n": 282
+  },
+  {
+   "L": "Nord",
+   "tag": "Werktag Schulzeit",
+   "zone": "ost",
+   "effekt": -7.9,
+   "n": 1159
+  },
+  {
+   "L": "Süd",
+   "tag": "Samstag",
+   "zone": "ost",
+   "effekt": -20.9,
+   "n": 357
+  },
+  {
+   "L": "Süd",
+   "tag": "Sonntag/Feiertag",
+   "zone": "ost",
+   "effekt": -25.0,
+   "n": 396
+  },
+  {
+   "L": "Süd",
+   "tag": "Werktag Schulferien",
+   "zone": "ost",
+   "effekt": -15.5,
+   "n": 399
+  },
+  {
+   "L": "Süd",
+   "tag": "Werktag Schulzeit",
+   "zone": "ost",
+   "effekt": -14.3,
+   "n": 1498
+  },
+  {
+   "L": "Mitte",
+   "tag": "Samstag",
+   "zone": "alle",
+   "effekt": -17.5,
+   "n": 360
+  },
+  {
+   "L": "Mitte",
+   "tag": "Sonntag/Feiertag",
+   "zone": "alle",
+   "effekt": -19.9,
+   "n": 393
+  },
+  {
+   "L": "Mitte",
+   "tag": "Werktag Schulferien",
+   "zone": "alle",
+   "effekt": -11.8,
+   "n": 408
+  },
+  {
+   "L": "Mitte",
+   "tag": "Werktag Schulzeit",
+   "zone": "alle",
+   "effekt": -14.6,
+   "n": 1513
+  },
+  {
+   "L": "Nord",
+   "tag": "Samstag",
+   "zone": "alle",
+   "effekt": -12.4,
+   "n": 235
+  },
+  {
+   "L": "Nord",
+   "tag": "Sonntag/Feiertag",
+   "zone": "alle",
+   "effekt": -20.0,
+   "n": 291
+  },
+  {
+   "L": "Nord",
+   "tag": "Werktag Schulferien",
+   "zone": "alle",
+   "effekt": -15.9,
+   "n": 282
+  },
+  {
+   "L": "Nord",
+   "tag": "Werktag Schulzeit",
+   "zone": "alle",
+   "effekt": -15.0,
+   "n": 1159
+  },
+  {
+   "L": "Süd",
+   "tag": "Samstag",
+   "zone": "alle",
+   "effekt": -24.3,
+   "n": 357
+  },
+  {
+   "L": "Süd",
+   "tag": "Sonntag/Feiertag",
+   "zone": "alle",
+   "effekt": -23.4,
+   "n": 396
+  },
+  {
+   "L": "Süd",
+   "tag": "Werktag Schulferien",
+   "zone": "alle",
+   "effekt": -17.8,
+   "n": 399
+  },
+  {
+   "L": "Süd",
+   "tag": "Werktag Schulzeit",
+   "zone": "alle",
+   "effekt": -18.2,
+   "n": 1498
+  }
+ ],
+ "v1_bedeckt": [
+  {
+   "tag": "Samstag",
+   "zone": "west",
+   "effekt": -4.5,
+   "n": 978
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "west",
+   "effekt": 2.4,
+   "n": 975
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "west",
+   "effekt": 1.1,
+   "n": 1186
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "west",
+   "effekt": -4.5,
+   "n": 4338
+  },
+  {
+   "tag": "Samstag",
+   "zone": "mitte",
+   "effekt": -0.1,
+   "n": 978
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "mitte",
+   "effekt": 10.7,
+   "n": 975
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "mitte",
+   "effekt": 1.3,
+   "n": 1186
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "mitte",
+   "effekt": -1.3,
+   "n": 4338
+  },
+  {
+   "tag": "Samstag",
+   "zone": "ost",
+   "effekt": -4.7,
+   "n": 978
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "ost",
+   "effekt": 0.6,
+   "n": 975
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "ost",
+   "effekt": 1.0,
+   "n": 1186
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "ost",
+   "effekt": -4.2,
+   "n": 4338
+  },
+  {
+   "tag": "Samstag",
+   "zone": "alle",
+   "effekt": -4.6,
+   "n": 978
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "zone": "alle",
+   "effekt": 0.9,
+   "n": 975
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "zone": "alle",
+   "effekt": 0.7,
+   "n": 1186
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "zone": "alle",
+   "effekt": -3.9,
+   "n": 4338
+  }
+ ],
+ "v2_standort_zone": [
+  {
+   "L": "Mitte",
+   "zone": "west",
+   "effekt": -8.5,
+   "n": 2674
+  },
+  {
+   "L": "Nord",
+   "zone": "west",
+   "effekt": -19.5,
+   "n": 1967
+  },
+  {
+   "L": "Süd",
+   "zone": "west",
+   "effekt": -29.9,
+   "n": 2650
+  },
+  {
+   "L": "Mitte",
+   "zone": "mitte",
+   "effekt": -3.9,
+   "n": 2674
+  },
+  {
+   "L": "Nord",
+   "zone": "mitte",
+   "effekt": -15.9,
+   "n": 1967
+  },
+  {
+   "L": "Süd",
+   "zone": "mitte",
+   "effekt": -7.0,
+   "n": 2650
+  },
+  {
+   "L": "Mitte",
+   "zone": "ost",
+   "effekt": -25.0,
+   "n": 2674
+  },
+  {
+   "L": "Nord",
+   "zone": "ost",
+   "effekt": -9.7,
+   "n": 1967
+  },
+  {
+   "L": "Süd",
+   "zone": "ost",
+   "effekt": -17.0,
+   "n": 2650
+  },
+  {
+   "L": "Mitte",
+   "zone": "alle",
+   "effekt": -15.3,
+   "n": 2674
+  },
+  {
+   "L": "Nord",
+   "zone": "alle",
+   "effekt": -15.6,
+   "n": 1967
+  },
+  {
+   "L": "Süd",
+   "zone": "alle",
+   "effekt": -19.7,
+   "n": 2650
+  }
+ ],
+ "v3_tagesgang": [
+  {
+   "tag": "Samstag",
+   "h": 7,
+   "zone": "west",
+   "sonne": 62,
+   "regen": 54,
+   "n": 104
+  },
+  {
+   "tag": "Samstag",
+   "h": 8,
+   "zone": "west",
+   "sonne": 172,
+   "regen": 143,
+   "n": 66
+  },
+  {
+   "tag": "Samstag",
+   "h": 9,
+   "zone": "west",
+   "sonne": 435,
+   "regen": 359,
+   "n": 58
+  },
+  {
+   "tag": "Samstag",
+   "h": 10,
+   "zone": "west",
+   "sonne": 913,
+   "regen": 783,
+   "n": 85
+  },
+  {
+   "tag": "Samstag",
+   "h": 11,
+   "zone": "west",
+   "sonne": 1357,
+   "regen": 1181,
+   "n": 92
+  },
+  {
+   "tag": "Samstag",
+   "h": 12,
+   "zone": "west",
+   "sonne": 1630,
+   "regen": 1417,
+   "n": 85
+  },
+  {
+   "tag": "Samstag",
+   "h": 13,
+   "zone": "west",
+   "sonne": 1801,
+   "regen": 1585,
+   "n": 96
+  },
+  {
+   "tag": "Samstag",
+   "h": 14,
+   "zone": "west",
+   "sonne": 2153,
+   "regen": 1797,
+   "n": 87
+  },
+  {
+   "tag": "Samstag",
+   "h": 15,
+   "zone": "west",
+   "sonne": 2463,
+   "regen": 1884,
+   "n": 59
+  },
+  {
+   "tag": "Samstag",
+   "h": 16,
+   "zone": "west",
+   "sonne": 2406,
+   "regen": 1842,
+   "n": 117
+  },
+  {
+   "tag": "Samstag",
+   "h": 17,
+   "zone": "west",
+   "sonne": 2000,
+   "regen": 1605,
+   "n": 116
+  },
+  {
+   "tag": "Samstag",
+   "h": 18,
+   "zone": "west",
+   "sonne": 1432,
+   "regen": 1147,
+   "n": 105
+  },
+  {
+   "tag": "Samstag",
+   "h": 19,
+   "zone": "west",
+   "sonne": 948,
+   "regen": 686,
+   "n": 110
+  },
+  {
+   "tag": "Samstag",
+   "h": 20,
+   "zone": "west",
+   "sonne": 686,
+   "regen": 499,
+   "n": 88
+  },
+  {
+   "tag": "Samstag",
+   "h": 21,
+   "zone": "west",
+   "sonne": 539,
+   "regen": 433,
+   "n": 89
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 7,
+   "zone": "west",
+   "sonne": 38,
+   "regen": 48,
+   "n": 82
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 8,
+   "zone": "west",
+   "sonne": 79,
+   "regen": 71,
+   "n": 88
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 9,
+   "zone": "west",
+   "sonne": 142,
+   "regen": 116,
+   "n": 44
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 10,
+   "zone": "west",
+   "sonne": 321,
+   "regen": 283,
+   "n": 88
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 11,
+   "zone": "west",
+   "sonne": 495,
+   "regen": 438,
+   "n": 106
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 12,
+   "zone": "west",
+   "sonne": 613,
+   "regen": 474,
+   "n": 86
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 13,
+   "zone": "west",
+   "sonne": 692,
+   "regen": 585,
+   "n": 97
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 14,
+   "zone": "west",
+   "sonne": 774,
+   "regen": 574,
+   "n": 90
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 15,
+   "zone": "west",
+   "sonne": 922,
+   "regen": 713,
+   "n": 72
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 16,
+   "zone": "west",
+   "sonne": 955,
+   "regen": 603,
+   "n": 128
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 17,
+   "zone": "west",
+   "sonne": 783,
+   "regen": 507,
+   "n": 134
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 18,
+   "zone": "west",
+   "sonne": 568,
+   "regen": 410,
+   "n": 138
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 19,
+   "zone": "west",
+   "sonne": 398,
+   "regen": 284,
+   "n": 141
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 20,
+   "zone": "west",
+   "sonne": 280,
+   "regen": 200,
+   "n": 118
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 21,
+   "zone": "west",
+   "sonne": 204,
+   "regen": 155,
+   "n": 121
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 7,
+   "zone": "west",
+   "sonne": 351,
+   "regen": 316,
+   "n": 116
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 8,
+   "zone": "west",
+   "sonne": 507,
+   "regen": 462,
+   "n": 108
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 9,
+   "zone": "west",
+   "sonne": 464,
+   "regen": 403,
+   "n": 68
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 10,
+   "zone": "west",
+   "sonne": 719,
+   "regen": 595,
+   "n": 93
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 11,
+   "zone": "west",
+   "sonne": 979,
+   "regen": 849,
+   "n": 105
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 12,
+   "zone": "west",
+   "sonne": 1235,
+   "regen": 1098,
+   "n": 112
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 13,
+   "zone": "west",
+   "sonne": 1249,
+   "regen": 1101,
+   "n": 118
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 14,
+   "zone": "west",
+   "sonne": 1316,
+   "regen": 1113,
+   "n": 108
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 15,
+   "zone": "west",
+   "sonne": 1291,
+   "regen": 1055,
+   "n": 62
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 16,
+   "zone": "west",
+   "sonne": 1348,
+   "regen": 1123,
+   "n": 116
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 17,
+   "zone": "west",
+   "sonne": 1450,
+   "regen": 1261,
+   "n": 124
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 18,
+   "zone": "west",
+   "sonne": 1247,
+   "regen": 1008,
+   "n": 130
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 19,
+   "zone": "west",
+   "sonne": 786,
+   "regen": 595,
+   "n": 121
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 20,
+   "zone": "west",
+   "sonne": 457,
+   "regen": 357,
+   "n": 142
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 21,
+   "zone": "west",
+   "sonne": 341,
+   "regen": 228,
+   "n": 132
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 7,
+   "zone": "west",
+   "sonne": 321,
+   "regen": 290,
+   "n": 396
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 8,
+   "zone": "west",
+   "sonne": 491,
+   "regen": 452,
+   "n": 302
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 9,
+   "zone": "west",
+   "sonne": 487,
+   "regen": 422,
+   "n": 300
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 10,
+   "zone": "west",
+   "sonne": 658,
+   "regen": 570,
+   "n": 395
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 11,
+   "zone": "west",
+   "sonne": 918,
+   "regen": 804,
+   "n": 397
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 12,
+   "zone": "west",
+   "sonne": 1210,
+   "regen": 1053,
+   "n": 436
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 13,
+   "zone": "west",
+   "sonne": 1146,
+   "regen": 1023,
+   "n": 463
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 14,
+   "zone": "west",
+   "sonne": 1094,
+   "regen": 924,
+   "n": 321
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 15,
+   "zone": "west",
+   "sonne": 1122,
+   "regen": 925,
+   "n": 288
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 16,
+   "zone": "west",
+   "sonne": 1202,
+   "regen": 976,
+   "n": 468
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 17,
+   "zone": "west",
+   "sonne": 1383,
+   "regen": 1123,
+   "n": 447
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 18,
+   "zone": "west",
+   "sonne": 1204,
+   "regen": 974,
+   "n": 483
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 19,
+   "zone": "west",
+   "sonne": 740,
+   "regen": 574,
+   "n": 472
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 20,
+   "zone": "west",
+   "sonne": 426,
+   "regen": 311,
+   "n": 457
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 21,
+   "zone": "west",
+   "sonne": 324,
+   "regen": 242,
+   "n": 475
+  },
+  {
+   "tag": "Samstag",
+   "h": 7,
+   "zone": "mitte",
+   "sonne": 81,
+   "regen": 75,
+   "n": 104
+  },
+  {
+   "tag": "Samstag",
+   "h": 8,
+   "zone": "mitte",
+   "sonne": 121,
+   "regen": 109,
+   "n": 66
+  },
+  {
+   "tag": "Samstag",
+   "h": 9,
+   "zone": "mitte",
+   "sonne": 182,
+   "regen": 172,
+   "n": 58
+  },
+  {
+   "tag": "Samstag",
+   "h": 10,
+   "zone": "mitte",
+   "sonne": 284,
+   "regen": 252,
+   "n": 85
+  },
+  {
+   "tag": "Samstag",
+   "h": 11,
+   "zone": "mitte",
+   "sonne": 361,
+   "regen": 324,
+   "n": 92
+  },
+  {
+   "tag": "Samstag",
+   "h": 12,
+   "zone": "mitte",
+   "sonne": 408,
+   "regen": 363,
+   "n": 85
+  },
+  {
+   "tag": "Samstag",
+   "h": 13,
+   "zone": "mitte",
+   "sonne": 439,
+   "regen": 390,
+   "n": 96
+  },
+  {
+   "tag": "Samstag",
+   "h": 14,
+   "zone": "mitte",
+   "sonne": 519,
+   "regen": 431,
+   "n": 87
+  },
+  {
+   "tag": "Samstag",
+   "h": 15,
+   "zone": "mitte",
+   "sonne": 560,
+   "regen": 445,
+   "n": 59
+  },
+  {
+   "tag": "Samstag",
+   "h": 16,
+   "zone": "mitte",
+   "sonne": 542,
+   "regen": 433,
+   "n": 117
+  },
+  {
+   "tag": "Samstag",
+   "h": 17,
+   "zone": "mitte",
+   "sonne": 503,
+   "regen": 408,
+   "n": 116
+  },
+  {
+   "tag": "Samstag",
+   "h": 18,
+   "zone": "mitte",
+   "sonne": 377,
+   "regen": 334,
+   "n": 105
+  },
+  {
+   "tag": "Samstag",
+   "h": 19,
+   "zone": "mitte",
+   "sonne": 289,
+   "regen": 246,
+   "n": 110
+  },
+  {
+   "tag": "Samstag",
+   "h": 20,
+   "zone": "mitte",
+   "sonne": 220,
+   "regen": 186,
+   "n": 88
+  },
+  {
+   "tag": "Samstag",
+   "h": 21,
+   "zone": "mitte",
+   "sonne": 171,
+   "regen": 154,
+   "n": 89
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 7,
+   "zone": "mitte",
+   "sonne": 59,
+   "regen": 54,
+   "n": 82
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 8,
+   "zone": "mitte",
+   "sonne": 88,
+   "regen": 130,
+   "n": 88
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 9,
+   "zone": "mitte",
+   "sonne": 89,
+   "regen": 82,
+   "n": 44
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 10,
+   "zone": "mitte",
+   "sonne": 128,
+   "regen": 123,
+   "n": 88
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 11,
+   "zone": "mitte",
+   "sonne": 185,
+   "regen": 182,
+   "n": 106
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 12,
+   "zone": "mitte",
+   "sonne": 184,
+   "regen": 283,
+   "n": 86
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 13,
+   "zone": "mitte",
+   "sonne": 199,
+   "regen": 196,
+   "n": 97
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 14,
+   "zone": "mitte",
+   "sonne": 214,
+   "regen": 258,
+   "n": 90
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 15,
+   "zone": "mitte",
+   "sonne": 237,
+   "regen": 272,
+   "n": 72
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 16,
+   "zone": "mitte",
+   "sonne": 270,
+   "regen": 186,
+   "n": 128
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 17,
+   "zone": "mitte",
+   "sonne": 243,
+   "regen": 178,
+   "n": 134
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 18,
+   "zone": "mitte",
+   "sonne": 195,
+   "regen": 160,
+   "n": 138
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 19,
+   "zone": "mitte",
+   "sonne": 168,
+   "regen": 136,
+   "n": 141
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 20,
+   "zone": "mitte",
+   "sonne": 140,
+   "regen": 118,
+   "n": 118
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 21,
+   "zone": "mitte",
+   "sonne": 117,
+   "regen": 96,
+   "n": 121
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 7,
+   "zone": "mitte",
+   "sonne": 257,
+   "regen": 241,
+   "n": 116
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 8,
+   "zone": "mitte",
+   "sonne": 296,
+   "regen": 279,
+   "n": 108
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 9,
+   "zone": "mitte",
+   "sonne": 262,
+   "regen": 245,
+   "n": 68
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 10,
+   "zone": "mitte",
+   "sonne": 292,
+   "regen": 266,
+   "n": 93
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 11,
+   "zone": "mitte",
+   "sonne": 327,
+   "regen": 291,
+   "n": 105
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 12,
+   "zone": "mitte",
+   "sonne": 343,
+   "regen": 307,
+   "n": 112
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 13,
+   "zone": "mitte",
+   "sonne": 358,
+   "regen": 321,
+   "n": 118
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 14,
+   "zone": "mitte",
+   "sonne": 357,
+   "regen": 327,
+   "n": 108
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 15,
+   "zone": "mitte",
+   "sonne": 369,
+   "regen": 408,
+   "n": 62
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 16,
+   "zone": "mitte",
+   "sonne": 402,
+   "regen": 412,
+   "n": 116
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 17,
+   "zone": "mitte",
+   "sonne": 442,
+   "regen": 438,
+   "n": 124
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 18,
+   "zone": "mitte",
+   "sonne": 402,
+   "regen": 336,
+   "n": 130
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 19,
+   "zone": "mitte",
+   "sonne": 289,
+   "regen": 253,
+   "n": 121
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 20,
+   "zone": "mitte",
+   "sonne": 196,
+   "regen": 173,
+   "n": 142
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 21,
+   "zone": "mitte",
+   "sonne": 157,
+   "regen": 137,
+   "n": 132
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 7,
+   "zone": "mitte",
+   "sonne": 262,
+   "regen": 237,
+   "n": 396
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 8,
+   "zone": "mitte",
+   "sonne": 306,
+   "regen": 280,
+   "n": 302
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 9,
+   "zone": "mitte",
+   "sonne": 272,
+   "regen": 248,
+   "n": 300
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 10,
+   "zone": "mitte",
+   "sonne": 289,
+   "regen": 268,
+   "n": 395
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 11,
+   "zone": "mitte",
+   "sonne": 322,
+   "regen": 293,
+   "n": 397
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 12,
+   "zone": "mitte",
+   "sonne": 357,
+   "regen": 319,
+   "n": 436
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 13,
+   "zone": "mitte",
+   "sonne": 353,
+   "regen": 326,
+   "n": 463
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 14,
+   "zone": "mitte",
+   "sonne": 349,
+   "regen": 322,
+   "n": 321
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 15,
+   "zone": "mitte",
+   "sonne": 359,
+   "regen": 317,
+   "n": 288
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 16,
+   "zone": "mitte",
+   "sonne": 388,
+   "regen": 340,
+   "n": 468
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 17,
+   "zone": "mitte",
+   "sonne": 455,
+   "regen": 393,
+   "n": 447
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 18,
+   "zone": "mitte",
+   "sonne": 424,
+   "regen": 361,
+   "n": 483
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 19,
+   "zone": "mitte",
+   "sonne": 308,
+   "regen": 271,
+   "n": 472
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 20,
+   "zone": "mitte",
+   "sonne": 202,
+   "regen": 170,
+   "n": 457
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 21,
+   "zone": "mitte",
+   "sonne": 156,
+   "regen": 130,
+   "n": 475
+  },
+  {
+   "tag": "Samstag",
+   "h": 7,
+   "zone": "ost",
+   "sonne": 49,
+   "regen": 40,
+   "n": 104
+  },
+  {
+   "tag": "Samstag",
+   "h": 8,
+   "zone": "ost",
+   "sonne": 122,
+   "regen": 100,
+   "n": 66
+  },
+  {
+   "tag": "Samstag",
+   "h": 9,
+   "zone": "ost",
+   "sonne": 331,
+   "regen": 278,
+   "n": 58
+  },
+  {
+   "tag": "Samstag",
+   "h": 10,
+   "zone": "ost",
+   "sonne": 729,
+   "regen": 601,
+   "n": 85
+  },
+  {
+   "tag": "Samstag",
+   "h": 11,
+   "zone": "ost",
+   "sonne": 1203,
+   "regen": 989,
+   "n": 92
+  },
+  {
+   "tag": "Samstag",
+   "h": 12,
+   "zone": "ost",
+   "sonne": 1520,
+   "regen": 1233,
+   "n": 85
+  },
+  {
+   "tag": "Samstag",
+   "h": 13,
+   "zone": "ost",
+   "sonne": 1746,
+   "regen": 1449,
+   "n": 96
+  },
+  {
+   "tag": "Samstag",
+   "h": 14,
+   "zone": "ost",
+   "sonne": 2015,
+   "regen": 1715,
+   "n": 87
+  },
+  {
+   "tag": "Samstag",
+   "h": 15,
+   "zone": "ost",
+   "sonne": 2399,
+   "regen": 1938,
+   "n": 59
+  },
+  {
+   "tag": "Samstag",
+   "h": 16,
+   "zone": "ost",
+   "sonne": 2292,
+   "regen": 1844,
+   "n": 117
+  },
+  {
+   "tag": "Samstag",
+   "h": 17,
+   "zone": "ost",
+   "sonne": 2099,
+   "regen": 1678,
+   "n": 116
+  },
+  {
+   "tag": "Samstag",
+   "h": 18,
+   "zone": "ost",
+   "sonne": 1475,
+   "regen": 1222,
+   "n": 105
+  },
+  {
+   "tag": "Samstag",
+   "h": 19,
+   "zone": "ost",
+   "sonne": 959,
+   "regen": 725,
+   "n": 110
+  },
+  {
+   "tag": "Samstag",
+   "h": 20,
+   "zone": "ost",
+   "sonne": 799,
+   "regen": 566,
+   "n": 88
+  },
+  {
+   "tag": "Samstag",
+   "h": 21,
+   "zone": "ost",
+   "sonne": 747,
+   "regen": 585,
+   "n": 89
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 7,
+   "zone": "ost",
+   "sonne": 30,
+   "regen": 27,
+   "n": 82
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 8,
+   "zone": "ost",
+   "sonne": 68,
+   "regen": 65,
+   "n": 88
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 9,
+   "zone": "ost",
+   "sonne": 120,
+   "regen": 101,
+   "n": 44
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 10,
+   "zone": "ost",
+   "sonne": 290,
+   "regen": 226,
+   "n": 88
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 11,
+   "zone": "ost",
+   "sonne": 491,
+   "regen": 397,
+   "n": 106
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 12,
+   "zone": "ost",
+   "sonne": 639,
+   "regen": 452,
+   "n": 86
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 13,
+   "zone": "ost",
+   "sonne": 748,
+   "regen": 591,
+   "n": 97
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 14,
+   "zone": "ost",
+   "sonne": 795,
+   "regen": 629,
+   "n": 90
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 15,
+   "zone": "ost",
+   "sonne": 1078,
+   "regen": 817,
+   "n": 72
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 16,
+   "zone": "ost",
+   "sonne": 1105,
+   "regen": 723,
+   "n": 128
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 17,
+   "zone": "ost",
+   "sonne": 1026,
+   "regen": 647,
+   "n": 134
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 18,
+   "zone": "ost",
+   "sonne": 785,
+   "regen": 523,
+   "n": 138
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 19,
+   "zone": "ost",
+   "sonne": 559,
+   "regen": 373,
+   "n": 141
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 20,
+   "zone": "ost",
+   "sonne": 404,
+   "regen": 268,
+   "n": 118
+  },
+  {
+   "tag": "Sonntag/Feiertag",
+   "h": 21,
+   "zone": "ost",
+   "sonne": 299,
+   "regen": 202,
+   "n": 121
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 7,
+   "zone": "ost",
+   "sonne": 145,
+   "regen": 134,
+   "n": 116
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 8,
+   "zone": "ost",
+   "sonne": 229,
+   "regen": 198,
+   "n": 108
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 9,
+   "zone": "ost",
+   "sonne": 308,
+   "regen": 266,
+   "n": 68
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 10,
+   "zone": "ost",
+   "sonne": 529,
+   "regen": 419,
+   "n": 93
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 11,
+   "zone": "ost",
+   "sonne": 805,
+   "regen": 655,
+   "n": 105
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 12,
+   "zone": "ost",
+   "sonne": 999,
+   "regen": 852,
+   "n": 112
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 13,
+   "zone": "ost",
+   "sonne": 1044,
+   "regen": 881,
+   "n": 118
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 14,
+   "zone": "ost",
+   "sonne": 1082,
+   "regen": 927,
+   "n": 108
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 15,
+   "zone": "ost",
+   "sonne": 1161,
+   "regen": 937,
+   "n": 62
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 16,
+   "zone": "ost",
+   "sonne": 1153,
+   "regen": 988,
+   "n": 116
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 17,
+   "zone": "ost",
+   "sonne": 1261,
+   "regen": 1093,
+   "n": 124
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 18,
+   "zone": "ost",
+   "sonne": 1168,
+   "regen": 922,
+   "n": 130
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 19,
+   "zone": "ost",
+   "sonne": 739,
+   "regen": 559,
+   "n": 121
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 20,
+   "zone": "ost",
+   "sonne": 493,
+   "regen": 373,
+   "n": 142
+  },
+  {
+   "tag": "Werktag Schulferien",
+   "h": 21,
+   "zone": "ost",
+   "sonne": 424,
+   "regen": 282,
+   "n": 132
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 7,
+   "zone": "ost",
+   "sonne": 165,
+   "regen": 151,
+   "n": 396
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 8,
+   "zone": "ost",
+   "sonne": 269,
+   "regen": 242,
+   "n": 302
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 9,
+   "zone": "ost",
+   "sonne": 338,
+   "regen": 302,
+   "n": 300
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 10,
+   "zone": "ost",
+   "sonne": 504,
+   "regen": 443,
+   "n": 395
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 11,
+   "zone": "ost",
+   "sonne": 739,
+   "regen": 645,
+   "n": 397
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 12,
+   "zone": "ost",
+   "sonne": 1001,
+   "regen": 833,
+   "n": 436
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 13,
+   "zone": "ost",
+   "sonne": 986,
+   "regen": 835,
+   "n": 463
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 14,
+   "zone": "ost",
+   "sonne": 963,
+   "regen": 820,
+   "n": 321
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 15,
+   "zone": "ost",
+   "sonne": 992,
+   "regen": 818,
+   "n": 288
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 16,
+   "zone": "ost",
+   "sonne": 1040,
+   "regen": 866,
+   "n": 468
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 17,
+   "zone": "ost",
+   "sonne": 1220,
+   "regen": 989,
+   "n": 447
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 18,
+   "zone": "ost",
+   "sonne": 1126,
+   "regen": 900,
+   "n": 483
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 19,
+   "zone": "ost",
+   "sonne": 734,
+   "regen": 562,
+   "n": 472
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 20,
+   "zone": "ost",
+   "sonne": 485,
+   "regen": 347,
+   "n": 457
+  },
+  {
+   "tag": "Werktag Schulzeit",
+   "h": 21,
+   "zone": "ost",
+   "sonne": 436,
+   "regen": 311,
+   "n": 475
+  }
+ ]
+}

@@ -52,3 +52,49 @@ body {
 .main {
   background: white;
 }
+
+.charts {
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  overflow-x: auto;
+}
+
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.kennzahlen-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.kennzahlenkarte {
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.fokus-raster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.standortkarte {
+  width: 560px;
+  height: 280px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.methode {
+  max-width: 900px;
+  border-top: 1px solid #ddd;
+  padding-top: 16px;
+}
