@@ -4,6 +4,7 @@ import "./App.css";
 import { Header } from "./layout/Header";
 import { Sidebar } from "./layout/Sidebar";
 import { Map } from "./pages/Map";
+import { Explorer } from "./pages/Explorer";
 import { useState } from "react";
 
 // ---------------- Function ---------------- //
