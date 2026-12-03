@@ -2,15 +2,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Alert, Button, Chip, Stack, Typography } from '@mui/material';
-import { WERTE_URL, STANDORTE_URL, ladeJson } from "./api.js";
-import { TAG_ORDER, ZONE_ORDER, STANDORT_OPTIONEN, VERGLEICH_OPTIONEN } from "./konstanten.js";
-import { v1Spec, v2Spec, v3Spec } from "./diagramme.js";
-import { kennzahlen } from "./kennzahlen.js";
-import { VegaChart } from "./components/VegaChart.jsx";
-import { Umschalter } from "./components/Umschalter.jsx";
-import { KpiCard } from "./components/KpiCard.js";
-import { LocationMap } from "./components/LocationMap.js";
-import "./App.css";
+import { WERTE_URL, STANDORTE_URL, ladeJson } from "../api/api.js";
+import { TAG_ORDER, ZONE_ORDER, STANDORT_OPTIONEN, VERGLEICH_OPTIONEN } from "../fokus/konstanten.js";
+import { v1Spec, v2Spec, v3Spec } from "../fokus/diagramme.js";
+import { kennzahlen } from "../fokus/kennzahlen.js";
+import { VegaChart } from "../components/VegaChart.jsx";
+import { Umschalter } from "../components/Umschalter.jsx";
+import { Kennzahlenkarte } from "../components/Kennzahlenkarte.jsx";
+import { Standortkarte } from "../components/Standortkarte.jsx";
+import "../App.css";
 
 // ---------------- Function ---------------- //
 
@@ -74,8 +74,8 @@ export function Map () {
             </section>
 
             {/* Kennzahlenkarten */}
-            <section className="kpi-reihe">
-                {karten.map((k) => <KpiCard key={k.titel} {...k} />)}
+            <section className="kennzahlen-reihe">
+                {karten.map((k) => <Kennzahlenkarte key={k.titel} {...k} />)}
             </section>
 
             {/* Aktive Filter */}
@@ -121,7 +121,7 @@ export function Map () {
                         Farbe = Regeneffekt ({zone ?? "alle Zonen"}) · Klick wählt den Standort für Diagramm und Querschnitt
                     </Typography>
                     {geo ? (
-                        <LocationMap geo={geo} werte={werte} standort={standort} zone={zone} onSelect={standortUmschalten} />
+                        <Standortkarte geo={geo} werte={werte} standort={standort} zone={zone} onSelect={standortUmschalten} />
                     ) : geoFehler ? (
                         <Alert severity="error">Standortkarte konnte nicht geladen werden ({geoFehler}).</Alert>
                     ) : (
