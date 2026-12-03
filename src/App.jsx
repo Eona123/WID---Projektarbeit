@@ -1,9 +1,9 @@
 // ---------------- Imports ---------------- //
 
 import "./App.css";
-import { Header } from "./layout/Header";
-import { Sidebar } from "./layout/Sidebar";
-import { Map } from "./pages/Map";
+import { Header } from "./Header";
+import { Sidebar } from "./Sidebar";
+import { Map } from "./Map";
 import { useState } from "react";
 
 // ---------------- Function ---------------- //
