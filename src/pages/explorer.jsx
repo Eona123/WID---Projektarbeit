@@ -1,12 +1,21 @@
 // ---------------- Imports ---------------- //
 
 import { useEffect, useMemo, useState } from "react";
-import "./App.css";
+import "../App.css";
 
 // ---------------- Function ---------------- //
 
 export function Explorer () {
         return (
-            <h2>Explorer</h2>
+            <div>
+                <h2>Explorer</h2>
+                <label>
+                    Standort
+                    <select>
+                        <option>Standort 1</option>
+                        <option>Standort 2</option>
+                    </select>
+                </label>
+            </div>
         )
 }
