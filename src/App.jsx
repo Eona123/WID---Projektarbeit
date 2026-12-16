@@ -1,11 +1,11 @@
 // ---------------- Imports ---------------- //
 
 import "./App.css";
-import { Header } from "./Header";
-import { Sidebar } from "./Sidebar";
-import { Map } from "./Map";
+import { Header } from "./layout/Header";
+import { Sidebar } from "./layout/Sidebar";
+import { Fokusfrage } from "./pages/Fokusfrage";
 import { useState } from "react";
-import { Explorer } from "./pages/explorer";
+import { Explorer } from "./pages/Explorer";
 
 // ---------------- Function ---------------- //
 
@@ -18,8 +18,7 @@ function App() {
             <Sidebar
                 ansicht={ansicht}
                 setAnsicht={setAnsicht}/>
-                {ansicht === "explorer" ? <Explorer /> : <Map />}
-            <Map></Map>
+            {ansicht === "explorer" ? <Explorer /> : <Fokusfrage />}
         </div>
     );
 }
