@@ -19,7 +19,6 @@ function App() {
                 ansicht={ansicht}
                 setAnsicht={setAnsicht}/>
                 {ansicht === "explorer" ? <Explorer /> : <Map />}
-            <Map></Map>
         </div>
     );
 }
