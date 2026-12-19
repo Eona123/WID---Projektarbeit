@@ -1,25 +1,13 @@
 // ---------------- Imports ---------------- //
 
 import { useState } from "react";
-import { Card, CardContent, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Card, CardContent, Typography } from '@mui/material';
 import { TAG_ORDER, STANDORT_OPTIONEN, kennzahlen, v1Spec, v2Spec, v3Spec } from "../grafiken/diagramme.js";
 import { VegaChart } from "../grafiken/VegaChart.jsx";
 import { Standortkarte } from "../grafiken/Standortkarte.jsx";
+import { Umschalter } from "../components/Umschalter.jsx";
 import { useApi } from "../api.js";
 import "../App.css";
-
-// ---------------- Umschalter (MUI ToggleButtonGroup) ---------------- //
-
-// Wird auch im Explorer (grafiken/TagesgangVergleich.jsx) verwendet
-export function Umschalter({ wert, optionen, onChange }) {
-    return (
-        <ToggleButtonGroup value={wert} exclusive size="small" onChange={(e, neu) => neu && onChange(neu)}>
-            {optionen.map((o) => (
-                <ToggleButton key={o} value={o}>{o}</ToggleButton>
-            ))}
-        </ToggleButtonGroup>
-    );
-}
 
 // ---------------- Kennzahlenkarte (MUI Card) ---------------- //
 

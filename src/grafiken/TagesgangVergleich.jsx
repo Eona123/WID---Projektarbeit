@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Typography } from '@mui/material';
 import { VegaChart } from "./VegaChart.jsx";
-import { Umschalter } from "../pages/Fokusfrage.jsx";
+import { Umschalter } from "../components/Umschalter.jsx";
 import { tagesgangVergleichSpec } from "./diagramme.js";
 import { useApi } from "../api.js";
 
