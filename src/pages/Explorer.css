@@ -77,3 +77,53 @@
     margin: 0; /* Entfernt den vom Browser vorgegebenen Einzug der Werte. */
     font-weight: 700; /* Betont später die angezeigten Anteile. */
 } /* Beendet die Styles der Werte. */
+
+.explorer-karte-kalender { /* Ordnet die beiden Bereiche im Explorer an. */
+    display: grid; /* Verwendet ein Raster für Karte und Kalender. */
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); /* Gibt der Karte mehr Platz als dem Kalender. */
+    gap: 16px; /* Trennt Karte und Kalender. */
+    align-items: start; /* Richtet beide Bereiche oben aus. */
+    min-width: 0; /* Verhindert, dass das Raster den verfügbaren Platz überläuft. */
+} /* Beendet die Anordnung. */
+
+.explorer-kalender { /* Gestaltet den Kalenderbereich. */
+    padding: 16px; /* Gibt dem Kalender Innenabstand. */
+    border: 1px solid #d8e0e4; /* Zeichnet eine dezente Umrandung. */
+    border-radius: 6px; /* Rundet die Ecken ab. */
+} /* Beendet die Gestaltung des Kalenders. */
+
+.explorer-kalender-kopf { /* Ordnet Monatsüberschrift und Pfeile an. */
+    display: flex; /* Stellt die Elemente nebeneinander. */
+    justify-content: space-between; /* Setzt den Monat zwischen die Pfeile. */
+    align-items: center; /* Richtet die Elemente senkrecht mittig aus. */
+    gap: 8px; /* Hält Abstand zwischen den Elementen. */
+    margin-bottom: 12px; /* Trennt den Kopf vom Kalendergitter. */
+} /* Beendet die Gestaltung des Kalenderkopfs. */
+
+.explorer-kalender-raster { /* Gestaltet die sieben Wochentagsspalten. */
+    display: grid; /* Ordnet Wochentage und Datumsschaltflächen in einem Raster. */
+    grid-template-columns: repeat(7, minmax(0, 1fr)); /* Verteilt die sieben Spalten gleichmässig. */
+    gap: 4px; /* Trennt die Tage voneinander. */
+    text-align: center; /* Zentriert die Beschriftungen. */
+} /* Beendet das Kalenderraster. */
+
+.explorer-kalender button { /* Gestaltet die Tages- und Monatsschaltflächen. */
+    min-height: 36px; /* Gibt den Schaltflächen eine einheitliche Höhe. */
+    border: 1px solid #d8e0e4; /* Zeichnet die Grenze der Schaltfläche. */
+    border-radius: 4px; /* Rundet die Schaltflächen ab. */
+    background: #fff; /* Setzt einen hellen Hintergrund. */
+    color: #192731; /* Legt eine lesbare Textfarbe fest. */
+    cursor: pointer; /* Kennzeichnet die Schaltflächen als Bedienelemente. */
+} /* Beendet die Gestaltung der Schaltflächen. */
+
+.explorer-wochentag { /* Gestaltet die Wochentagskürzel. */
+    padding: 8px 0; /* Richtet die Kürzel im Raster aus. */
+    font-size: 0.8rem; /* Hält die Beschriftung kompakt. */
+    font-weight: 700; /* Hebt die Wochentage hervor. */
+} /* Beendet die Gestaltung der Wochentage. */
+
+@media (max-width: 900px) { /* Passt die Anordnung an schmale Fenster an. */
+    .explorer-karte-kalender { /* Wählt das Raster mit Karte und Kalender aus. */
+        grid-template-columns: minmax(0, 1fr); /* Zeigt Kalender und Karte untereinander. */
+    } /* Beendet die Anpassung des Rasters. */
+} /* Beendet die Medienabfrage. */

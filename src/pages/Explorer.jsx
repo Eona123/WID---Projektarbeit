@@ -3,6 +3,7 @@ import { GeoJSON, MapContainer, ScaleControl, TileLayer, ZoomControl } from "rea
 import "leaflet/dist/leaflet.css"; // Lädt die Styles der Karte und der Leaflet-Bedienelemente.
 import messflaechen from "../assets/hystreet_locations.json"; // Importiert die vier Messgebiete direkt aus der lokalen Datei.
 import { VegaChart } from "../grafiken/VegaChart.jsx"; // Verwendet die bestehende Komponente zum Zeichnen des Diagramms.
+import { Kalender } from "../components/Kalender.jsx"; // Bindet das Kalenderlayout neben der Karte ein.
 import "./Explorer.css"; // Lädt die Styles für diese Seite.
 import messdaten from "../../backend/data/Teildatensatz.json";
 
@@ -80,6 +81,7 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
             <h2>Explorer</h2>{/* Nennt die aktive Ansicht. */}
             <section className="explorer-panel" aria-labelledby="explorer-karte-titel">{/* Gruppiert die Karte mit ihrem Titel. */}
                 <h3 id="explorer-karte-titel">Messgebiete an der Bahnhofstrasse</h3>{/* Beschreibt den Kartenausschnitt. */}
+                <div className="explorer-karte-kalender">{/* Ordnet Karte und Kalender nebeneinander an. */}
                 <div className="explorer-kartenrahmen">{/* Bietet Platz für die Karte und den Nordhinweis. */}
                     <MapContainer className="explorer-karte" center={ausschnitt.getCenter()} zoom={15} zoomControl={false}>{/* Zeigt alle Messgebiete und überlässt die Position des Zooms dem ZoomControl. */}
                         <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='Hinergrund: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />{/* Lädt die Hintergrundkarte im Browser und nennt ihre Quelle. */}
@@ -91,6 +93,8 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                     </MapContainer>{/* Schliesst die Leaflet-Karte. */}
                     <img className="explorer-nord" src="src/assets/nordpfeil 1.svg" alt="Nordpfeil"/>{/* Kennzeichnet die Nordrichtung der Karte. */}
                 </div>{/* Schliesst den Kartenrahmen. */}
+                <Kalender />{/* Zeigt den Kalender als Vorlage für die spätere Datumswahl. */}
+                </div>{/* Schliesst die gemeinsame Zeile von Karte und Kalender. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
                    <span className="explorer-legende">
                         <span
