@@ -4,6 +4,9 @@ import "leaflet/dist/leaflet.css"; // Lädt die Styles der Karte und der Leaflet
 import messflaechen from "../assets/hystreet_locations.json"; // Importiert die vier Messgebiete direkt aus der lokalen Datei.
 import { VegaChart } from "../grafiken/VegaChart.jsx"; // Verwendet die bestehende Komponente zum Zeichnen des Diagramms.
 import "./Explorer.css"; // Lädt die Styles für diese Seite.
+import messdaten from "../../backend/data/Teildatensatz.json";
+
+
 
 // Legendenkomponenten 
 const messgebietStil = {
@@ -54,9 +57,19 @@ const histogramm = { // Definiert das Histogramm mit festen Klassen und erfunden
     }, // Beendet die Zuordnung der Felder.
 }; // Beendet die Diagrammdefinition.
 
+// Infoabfrage fuer die Explorer Map // 
 function zeigeInfo(feature, layer) { 
-    layer.bindTooltip(`<b>Name:</b> ${feature.properties.name} <br><b>ID:</b> ${feature.properties.hystreet_location_id}`); 
+    const messungen = messdaten.filter(
+        (messung) => messung.location_id === feature.properties.hystreet_location_id
+    );
+
+    const letzteMessung = messungen.toSorted(
+        (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
+    )[0];
+
+    layer.bindTooltip(`<b>Name:</b> ${letzteMessung.location_name} </br><b>Anzahl Passanten:</b> ${letzteMessung.pedestrians_count} <br>`); 
 }
+
 
 export function Explorer() { // Stellt die Explorer-Seite für die Navigation der App bereit.
     return ( // Beginnt mit dem Aufbau der sichtbaren Seite.
