@@ -18,7 +18,7 @@ function App() {
             <Sidebar
                 ansicht={ansicht}
                 setAnsicht={setAnsicht}/>
-                {ansicht === "explorer" ? <Explorer /> : <Map />}
+                {ansicht === "explorer" ? <Explorer /> : <Fokusfrage />}
         </div>
     );
 }
