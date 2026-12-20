@@ -5,6 +5,14 @@ import messflaechen from "../assets/hystreet_locations.json"; // Importiert die 
 import { VegaChart } from "../grafiken/VegaChart.jsx"; // Verwendet die bestehende Komponente zum Zeichnen des Diagramms.
 import "./Explorer.css"; // Lädt die Styles für diese Seite.
 
+// Legendenkomponenten 
+const messgebietStil = {
+    color: "#a93832",       // Farbe des Umrisses
+    fillColor: "#f0d4d3",   // Farbe der Füllung
+    fillOpacity: 0.4,        // Deckende Füllung für dieselbe Farbe in Karte und Legende
+    weight: 2,             // Breite des Umrisses auf der Karte
+};
+
 const ausschnitt = geoJSON(messflaechen).getBounds(); // Berechnet die kleinste Kartenbegrenzung, die alle vier Messgebiete umfasst.
 
 const histogramm = { // Definiert das Histogramm mit festen Klassen und erfundenen Häufigkeiten.
@@ -53,16 +61,16 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
             <section className="explorer-panel" aria-labelledby="explorer-karte-titel">{/* Gruppiert die Karte mit ihrem Titel. */}
                 <h3 id="explorer-karte-titel">Messgebiete an der Bahnhofstrasse</h3>{/* Beschreibt den Kartenausschnitt. */}
                 <div className="explorer-kartenrahmen">{/* Bietet Platz für die Karte und den Nordhinweis. */}
-                    <MapContainer className="explorer-karte" bounds={ausschnitt} boundsOptions={{ padding: [24, 24] }} zoomControl={false}>{/* Zeigt alle Messgebiete und überlässt die Position des Zooms dem ZoomControl. */}
+                    <MapContainer className="explorer-karte" center={ausschnitt.getCenter()} zoom={15} zoomControl={false}>{/* Zeigt alle Messgebiete und überlässt die Position des Zooms dem ZoomControl. */}
                         <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />{/* Lädt die Hintergrundkarte im Browser und nennt ihre Quelle. */}
-                        <GeoJSON data={messflaechen} style={{ color: "#a93832", weight: 2, fillOpacity: 0.25 }} />{/* Zeichnet die vier Umrisse aus dem GeoJSON. */}
-                        <ZoomControl position="bottomright" />{/* Platziert die Plus- und Minustasten unten rechts. */}
-                        <ScaleControl position="bottomright" imperial={false} />{/* Zeigt unten rechts den metrischen Massstab. */}
+                        <GeoJSON data={messflaechen} style={messgebietStil} />{/* Zeichnet die vier Umrisse aus dem GeoJSON. */}
+                        <ZoomControl position="bottomleft" />{/* Platziert die Plus- und Minustasten unten rechts. */}                       
+                        <ScaleControl position="bottomleft" imperial={false} />{/* Zeigt unten rechts den metrischen Massstab. */}
                     </MapContainer>{/* Schliesst die Leaflet-Karte. */}
-                    <span className="explorer-nord" role="img" aria-label="Norden">↑ N</span>{/* Kennzeichnet die Nordrichtung der Karte. */}
+                    <img className="explorer-nord" src="src/assets/nordpfeil 1.svg" alt="Nordpfeil"/>{/* Kennzeichnet die Nordrichtung der Karte. */}
                 </div>{/* Schliesst den Kartenrahmen. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
-                    <span className="explorer-legende">Messgebiet</span>{/* Erklärt die roten Flächenumrisse. */}
+                    <span className="explorer-legende" >Messgebiet</span>{/* Erklärt die roten Flächenumrisse. */}
                     <a href="https://data.stadt-zuerich.ch/dataset/hystreet_fussgaengerfrequenzen">Messflächen: Open Data Zürich</a>{/* Verlinkt die Quelle der Flächen. */}
                 </div>{/* Schliesst den Kartenfuss. */}
             </section>{/* Beendet den Kartenabschnitt. */}

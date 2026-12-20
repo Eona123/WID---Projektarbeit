@@ -35,15 +35,13 @@
     background: #e8eff0; /* Hinterlegt die Messflächen, während Kartenkacheln laden. */
 } /* Beendet die Styles der Karte. */
 
-.explorer-nord { /* Platziert den Nordhinweis über der Karte. */
-    position: absolute; /* Positioniert den Hinweis innerhalb des Kartenrahmens. */
-    inset: 12px 12px auto auto; /* Setzt ihn in die obere rechte Ecke. */
-    z-index: 1000; /* Zeigt den Hinweis über den Kartenkacheln. */
-    padding: 4px 8px; /* Schafft etwas Abstand um den Text. */
-    border-radius: 4px; /* Rundet den kleinen Beschriftungshintergrund ab. */
-    background: #fff; /* Hält den Hinweis über unterschiedlichen Kartenfarben lesbar. */
-    font-weight: 700; /* Hebt den Nordhinweis hervor. */
-} /* Beendet die Styles des Nordhinweises. */
+.explorer-nord {
+    position: absolute;
+    inset: 12px 12px auto auto;
+    z-index: 1000;
+    transform: scale(0.8);
+    transform-origin: top right;
+}
 
 .explorer-kartenfuss, .explorer-diagrammkopf { /* Ordnet Legende und Quelle beziehungsweise Titel und Hinweis an. */
     display: flex; /* Stellt die Elemente nebeneinander. */
@@ -58,15 +56,13 @@
     color: #425660; /* Behält ausreichend Kontrast zum weissen Hintergrund. */
 } /* Beendet die Styles für Hinweise. */
 
-.explorer-legende::before { /* Zeichnet das Farbmuster für ein Messgebiet. */
-    content: ""; /* Erstellt ein leeres Element für das Symbol. */
-    display: inline-block; /* Platziert das Symbol auf derselben Zeile wie den Text. */
-    width: 11px; /* Legt die Breite des Symbols fest. */
-    height: 11px; /* Legt die Höhe des Symbols fest. */
-    margin-right: 6px; /* Trennt Symbol und Bezeichnung. */
-    border: 1px solid #a93832; /* Entspricht der Umrissfarbe der Messgebiete. */
-    background: #f0d4d3; /* Entspricht ungefähr der transparenten Füllfarbe auf der Karte. */
-} /* Beendet die Styles des Legendensymbols. */
+.explorer-legendensymbol ::before{
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 6px;
+    border: 1px solid;
+}
 
 .explorer-alter { /* Ordnet die Platzhalter für Erwachsene und Kinder an. */
     display: grid; /* Legt die Beschriftungen und Werte in ein gemeinsames Raster. */
