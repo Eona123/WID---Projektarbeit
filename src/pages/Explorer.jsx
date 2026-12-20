@@ -67,7 +67,10 @@ function zeigeInfo(feature, layer) {
         (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
     )[0];
 
-    layer.bindTooltip(`<b>Name:</b> ${letzteMessung.location_name} </br><b>Anzahl Passanten:</b> ${letzteMessung.pedestrians_count} <br>`); 
+    layer.bindTooltip(`
+        <b>Name:</b> ${letzteMessung.location_name} </br>
+        <b>Anzahl Passanten:</b> ${letzteMessung.pedestrians_count} </br>
+        <b>Datum:</b> ${letzteMessung.day}.${letzteMessung.month}.${letzteMessung.year}`); 
 }
 
 
