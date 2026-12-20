@@ -1,0 +1,83 @@
+.explorer-layout { /* Gilt für den Explorer innerhalb der bestehenden App. */
+    display: grid; /* Stapelt Titel, Karte und Diagramm untereinander. */
+    align-content: start; /* Richtet die Bereiche oben aus. */
+    gap: 18px; /* Hält die Abstände zwischen den Bereichen gleichmässig. */
+    min-width: 0; /* Erlaubt der Seite, sich an die verfügbare Breite anzupassen. */
+    padding: clamp(12px, 2.5vw, 32px); /* Verkleinert den Aussenabstand auf engen Bildschirmen. */
+    background: #f4f6f7; /* Hebt die weissen Inhaltselemente vom Hintergrund ab. */
+    color: #192731; /* Setzt eine gut lesbare Textfarbe. */
+    font-family: system-ui, sans-serif; /* Passt die Schrift an die Bedienelemente der App an. */
+} /* Beendet die Styles der Seite. */
+
+.explorer-layout h2, .explorer-panel h3 { /* Gilt für den Seitentitel und die Abschnittstitel. */
+    margin: 0; /* Die Abstände kommen aus dem umgebenden Raster. */
+} /* Beendet die Styles der Überschriften. */
+
+.explorer-panel { /* Gestaltet die Abschnitte für Karte und Diagramm gleich. */
+    display: grid; /* Ordnet die Bestandteile eines Abschnitts untereinander an. */
+    gap: 12px; /* Trennt Überschrift, Inhalt und Zusatzangaben. */
+    min-width: 0; /* Lässt Karte und Diagramm in schmaleren Fenstern mitwachsen. */
+    padding: clamp(12px, 2vw, 24px); /* Schafft Innenabstand rund um den Inhalt. */
+    border: 1px solid #d8e0e4; /* Zeigt die Grenze eines Abschnitts. */
+    border-radius: 10px; /* Rundet die Abschnittsecken leicht ab. */
+    background: #fff; /* Gibt Karte und Diagramm eine helle Umgebung. */
+} /* Beendet die Abschnittsstile. */
+
+.explorer-kartenrahmen { /* Bezieht sich auf den Bereich, über dem der Nordhinweis liegt. */
+    position: relative; /* Verankert den Nordhinweis in diesem Rahmen. */
+    isolation: isolate; /* Hält die Leaflet-Ebenen innerhalb des Kartenbereichs. */
+    overflow: hidden; /* Schneidet Kartenkacheln an den abgerundeten Ecken ab. */
+    border-radius: 6px; /* Rundet den Kartenrand ab. */
+} /* Beendet die Styles des Kartenrahmens. */
+
+.explorer-karte { /* Legt die Grösse und den Hintergrund der Leaflet-Karte fest. */
+    height: clamp(280px, 48vh, 500px); /* Gibt der Karte den grössten Teil der verfügbaren Höhe. */
+    background: #e8eff0; /* Hinterlegt die Messflächen, während Kartenkacheln laden. */
+} /* Beendet die Styles der Karte. */
+
+.explorer-nord { /* Platziert den Nordhinweis über der Karte. */
+    position: absolute; /* Positioniert den Hinweis innerhalb des Kartenrahmens. */
+    inset: 12px 12px auto auto; /* Setzt ihn in die obere rechte Ecke. */
+    z-index: 1000; /* Zeigt den Hinweis über den Kartenkacheln. */
+    padding: 4px 8px; /* Schafft etwas Abstand um den Text. */
+    border-radius: 4px; /* Rundet den kleinen Beschriftungshintergrund ab. */
+    background: #fff; /* Hält den Hinweis über unterschiedlichen Kartenfarben lesbar. */
+    font-weight: 700; /* Hebt den Nordhinweis hervor. */
+} /* Beendet die Styles des Nordhinweises. */
+
+.explorer-kartenfuss, .explorer-diagrammkopf { /* Ordnet Legende und Quelle beziehungsweise Titel und Hinweis an. */
+    display: flex; /* Stellt die Elemente nebeneinander. */
+    justify-content: space-between; /* Nutzt die verfügbare Breite zur Trennung der Elemente. */
+    align-items: baseline; /* Richtet die Texte an ihrer Grundlinie aus. */
+    flex-wrap: wrap; /* Erlaubt bei Platzmangel einen Zeilenumbruch. */
+    gap: 8px 16px; /* Hält Texte auch nach einem Umbruch auseinander. */
+} /* Beendet die gemeinsame Anordnung. */
+
+.explorer-kartenfuss, .explorer-diagrammkopf span { /* Gestaltet Quellenangaben und den Hinweis auf Beispielwerte. */
+    font-size: 0.875rem; /* Setzt Hinweise etwas kleiner als die Überschriften. */
+    color: #425660; /* Behält ausreichend Kontrast zum weissen Hintergrund. */
+} /* Beendet die Styles für Hinweise. */
+
+.explorer-legende::before { /* Zeichnet das Farbmuster für ein Messgebiet. */
+    content: ""; /* Erstellt ein leeres Element für das Symbol. */
+    display: inline-block; /* Platziert das Symbol auf derselben Zeile wie den Text. */
+    width: 11px; /* Legt die Breite des Symbols fest. */
+    height: 11px; /* Legt die Höhe des Symbols fest. */
+    margin-right: 6px; /* Trennt Symbol und Bezeichnung. */
+    border: 1px solid #a93832; /* Entspricht der Umrissfarbe der Messgebiete. */
+    background: #f0d4d3; /* Entspricht ungefähr der transparenten Füllfarbe auf der Karte. */
+} /* Beendet die Styles des Legendensymbols. */
+
+.explorer-alter { /* Ordnet die Platzhalter für Erwachsene und Kinder an. */
+    display: grid; /* Legt die Beschriftungen und Werte in ein gemeinsames Raster. */
+    grid-template-columns: repeat(2, auto 1fr); /* Setzt die beiden Altersgruppen nebeneinander. */
+    gap: 8px; /* Hält Beschriftungen und Werte auseinander. */
+    margin: 0; /* Der umgebende Abschnitt bestimmt den Abstand. */
+    padding-top: 12px; /* Gibt dem unteren Bereich etwas Platz. */
+    border-top: 1px solid #d8e0e4; /* Trennt die Altersanteile vom Histogramm. */
+} /* Beendet die Anordnung der Altersgruppen. */
+
+.explorer-alter dd { /* Richtet die Platzhalter direkt an ihren Beschriftungen aus. */
+    margin: 0; /* Entfernt den vom Browser vorgegebenen Einzug der Werte. */
+    font-weight: 700; /* Betont später die angezeigten Anteile. */
+} /* Beendet die Styles der Werte. */
