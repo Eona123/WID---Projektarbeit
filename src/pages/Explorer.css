@@ -56,7 +56,7 @@
     color: #425660; /* Behält ausreichend Kontrast zum weissen Hintergrund. */
 } /* Beendet die Styles für Hinweise. */
 
-.explorer-legendensymbol ::before{
+.explorer-legendensymbol{
     display: inline-block;
     width: 11px;
     height: 11px;

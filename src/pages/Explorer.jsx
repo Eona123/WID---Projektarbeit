@@ -54,6 +54,10 @@ const histogramm = { // Definiert das Histogramm mit festen Klassen und erfunden
     }, // Beendet die Zuordnung der Felder.
 }; // Beendet die Diagrammdefinition.
 
+function zeigeInfo(feature, layer) { 
+    layer.bindTooltip(`<b>Name:</b> ${feature.properties.name} <br><b>ID:</b> ${feature.properties.hystreet_location_id}`); 
+}
+
 export function Explorer() { // Stellt die Explorer-Seite für die Navigation der App bereit.
     return ( // Beginnt mit dem Aufbau der sichtbaren Seite.
         <main className="main explorer-layout">{/* Ordnet Karte und Diagramm untereinander an. */}
@@ -62,17 +66,28 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                 <h3 id="explorer-karte-titel">Messgebiete an der Bahnhofstrasse</h3>{/* Beschreibt den Kartenausschnitt. */}
                 <div className="explorer-kartenrahmen">{/* Bietet Platz für die Karte und den Nordhinweis. */}
                     <MapContainer className="explorer-karte" center={ausschnitt.getCenter()} zoom={15} zoomControl={false}>{/* Zeigt alle Messgebiete und überlässt die Position des Zooms dem ZoomControl. */}
-                        <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />{/* Lädt die Hintergrundkarte im Browser und nennt ihre Quelle. */}
-                        <GeoJSON data={messflaechen} style={messgebietStil} />{/* Zeichnet die vier Umrisse aus dem GeoJSON. */}
+                        <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='Hinergrund: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />{/* Lädt die Hintergrundkarte im Browser und nennt ihre Quelle. */}
+                        <GeoJSON data={messflaechen} style={messgebietStil}  attribution='Messgebiete: <a href="https://data.stadt-zuerich.ch/dataset/hystreet_fussgaengerfrequenzen">Open Data Zürich</a>'
+                        onEachFeature={zeigeInfo}
+                        />{/* Zeichnet die vier Umrisse aus dem GeoJSON. */}
                         <ZoomControl position="bottomleft" />{/* Platziert die Plus- und Minustasten unten rechts. */}                       
                         <ScaleControl position="bottomleft" imperial={false} />{/* Zeigt unten rechts den metrischen Massstab. */}
                     </MapContainer>{/* Schliesst die Leaflet-Karte. */}
                     <img className="explorer-nord" src="src/assets/nordpfeil 1.svg" alt="Nordpfeil"/>{/* Kennzeichnet die Nordrichtung der Karte. */}
                 </div>{/* Schliesst den Kartenrahmen. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
-                    <span className="explorer-legende" >Messgebiet</span>{/* Erklärt die roten Flächenumrisse. */}
-                    <a href="https://data.stadt-zuerich.ch/dataset/hystreet_fussgaengerfrequenzen">Messflächen: Open Data Zürich</a>{/* Verlinkt die Quelle der Flächen. */}
-                </div>{/* Schliesst den Kartenfuss. */}
+                   <span className="explorer-legende">
+                        <span
+                            className="explorer-legendensymbol"
+                            style={{
+                                borderColor: messgebietStil.color,
+                                backgroundColor: messgebietStil.fillColor,
+                            }}
+                            aria-hidden="true"
+                        />
+                        Messgebiet
+                    </span>
+                    </div>{/* Schliesst den Kartenfuss. */}
             </section>{/* Beendet den Kartenabschnitt. */}
             <section className="explorer-panel" aria-labelledby="explorer-histogramm-titel">{/* Gruppiert Histogramm und Altersanteile. */}
                 <div className="explorer-diagrammkopf">{/* Platziert Titel und Hinweis auf Beispielwerte nebeneinander. */}
