@@ -14,14 +14,14 @@ import { messgebietStil } from "../utils/kartenStil.js";
 import { ExplorerLegende } from "../grafiken/ExplorerKarte.jsx"; // Importiert die Legende für die Messgebiete.
 import { ExplorerKalender } from "../components/ExplorerKalender.jsx"; // Importiert den Kalender für die Auswahl des Datums.
 
-// Definition der Start- und Enddaten für die Kalenderkomponente
-const startDatum = dayjs(sortierteMessdaten[0].timestamp);
-const aeltestesDatum = dayjs(sortierteMessdaten.at(-1).timestamp);
-
 // Filter nach neustem Datenstand //
 const sortierteMessdaten = messdaten.toSorted(
     (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
 );
+
+// Definition der Start- und Enddaten für die Kalenderkomponente
+const startDatum = dayjs(sortierteMessdaten[0].timestamp);
+const aeltestesDatum = dayjs(sortierteMessdaten.at(-1).timestamp);
 
 
 // Histogramm mit Beispielwerten //
