@@ -122,7 +122,7 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
             <h2>Explorer</h2>{/* Nennt die aktive Ansicht. */}
             <section className="explorer-panel" aria-labelledby="explorer-karte-titel">{/* Gruppiert die Karte mit ihrem Titel. */}
                 <h3 id="explorer-karte-titel">Messgebiete an der Bahnhofstrasse</h3>{/* Beschreibt den Kartenausschnitt. */}
-                <div className="explorer-kartenrahmen">{/* Bietet Platz für die Karte und den Nordhinweis. */}
+                <div className="explorer-karte-kalender">{/* Ordnet Karte und Kalender nebeneinander an. */}
                 <ExplorerKarte                           
                 // links vom = 	Name des Props, unter dem die Karte den Wert erhält
                 // rechts vom = 	Bestehende Variable aus dem Explorer 
@@ -150,6 +150,7 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                         }}
                     />
                 </LocalizationProvider>{/* Zeigt den Kalender als Vorlage für die spätere Datumswahl. */}
+                </div>{/* Schliesst die gemeinsame Zeile von Karte und Kalender. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
                    <span className="explorer-legende">
                         <span
@@ -163,7 +164,6 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                         Messgebiet
                     </span>
                     </div>{/* Schliesst den Kartenfuss. */}
-                </div>{/* Schliesst die gemeinsame Zeile von Karte und Kalender. */}
             </section>{/* Beendet den Kartenabschnitt. */}
             <section className="explorer-panel" aria-labelledby="explorer-histogramm-titel">{/* Gruppiert Histogramm und Altersanteile. */}
                 <div className="explorer-diagrammkopf">{/* Platziert Titel und Hinweis auf Beispielwerte nebeneinander. */}
