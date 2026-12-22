@@ -2,10 +2,8 @@ import dayjs from "dayjs";
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-
-// Definition der Start- und Enddaten für die Kalenderkomponente
-const startDatum = dayjs(sortierteMessdaten[0].timestamp);
-const aeltestesDatum = dayjs(sortierteMessdaten.at(-1).timestamp);
+import Badge from "@mui/material/Badge";
+import { PickerDay } from "@mui/x-date-pickers/PickerDay";
 
 // Komponente für die Darstellung eines Tages mit Punkt//
 function TagMitPunkt(props) {
@@ -46,7 +44,7 @@ function TagMitPunkt(props) {
 }
 
 
-export function ExplorerKalender({ datum, setDatum, sortierteMessdaten, easterEggAktiv, setEasterEggAktiv }) {
+export function ExplorerKalender({ datum, startDatum, aeltestesDatum, sortierteMessdaten, easterEggAktiv, setEasterEggAktiv }) {
     return (
         <div className="explorer-kalenderrahmen">
             <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -59,7 +57,7 @@ export function ExplorerKalender({ datum, setDatum, sortierteMessdaten, easterEg
                         }}
                         slotProps={{
                             day: {
-                                messdaten: messdaten,
+                                messdaten: sortierteMessdaten,
                                 easterEggAktiv: easterEggAktiv,
                             },
                         }}

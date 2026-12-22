@@ -14,48 +14,14 @@ import { messgebietStil } from "../utils/kartenStil.js";
 import { ExplorerLegende } from "../grafiken/ExplorerKarte.jsx"; // Importiert die Legende für die Messgebiete.
 import { ExplorerKalender } from "../components/ExplorerKalender.jsx"; // Importiert den Kalender für die Auswahl des Datums.
 
+// Definition der Start- und Enddaten für die Kalenderkomponente
+const startDatum = dayjs(sortierteMessdaten[0].timestamp);
+const aeltestesDatum = dayjs(sortierteMessdaten.at(-1).timestamp);
+
 // Filter nach neustem Datenstand //
 const sortierteMessdaten = messdaten.toSorted(
     (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
 );
-
-// Komponente für die Darstellung eines Tages mit Punkt//
-function TagMitPunkt(props) {
-    const {
-        day,
-        outsideCurrentMonth,
-        messdaten,
-        easterEggAktiv,
-        ...andereProps
-    } = props;
-
-    // Gibt es mindestens eine Messung an diesem Tag?
-    const hatMessung = messdaten.some((messung) =>
-        dayjs(messung.timestamp).isSame(day, "day")
-    );
-
-    return (
-        <Badge
-            // Vor dem Datumswechsel: Punkt.
-            // Danach: Symbol.
-            variant={easterEggAktiv ? "standard" : "dot"}
-            badgeContent={easterEggAktiv ? "🌚" : null}
-            color={easterEggAktiv ? "default" : "primary"}
-            invisible={!hatMessung || outsideCurrentMonth}
-            overlap="circular"
-            anchorOrigin={{
-                vertical: "top",
-                horizontal: "right",
-            }}
-        >
-            <PickerDay
-                {...andereProps}
-                day={day}
-                outsideCurrentMonth={outsideCurrentMonth}
-            />
-        </Badge>
-    );
-}
 
 
 // Histogramm mit Beispielwerten //
@@ -117,7 +83,9 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                     datum={datum}                            // Variabeln die Explorer Karte entgegennehmen möchte//
                     sortierteMessdaten={sortierteMessdaten} />{/*// Variabeln die Explorer Karte entgegennehmen möchte*/}
                     <ExplorerKalender
-                    datum={datum}                            // Variabeln die Explorer Kalender entgegennehmen möchte//
+                    datum={datum}
+                    startDatum={startDatum}
+                    aeltestesDatum={aeltestesDatum}
                     setDatum={setDatum}                      // Variabeln die Explorer Kalender entgegennehmen möchte//
                     sortierteMessdaten={sortierteMessdaten}  // Variabeln die Explorer Kalender entgegennehmen möchte//
                     easterEggAktiv={easterEggAktiv}          // Variabeln die Explorer Kalender entgegennehmen möchte//
