@@ -6,8 +6,13 @@ import { VegaChart } from "../grafiken/VegaChart.jsx"; // Verwendet die bestehen
 import { Kalender } from "../components/Kalender.jsx"; // Bindet das Kalenderlayout neben der Karte ein.
 import "./Explorer.css"; // Lädt die Styles für diese Seite.
 import messdaten from "../../backend/data/Teildatensatz.json";
-
-
+import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import dayjs from "dayjs";
+import { useState } from "react";
+import Badge from "@mui/material/Badge";
+import { PickerDay } from "@mui/x-date-pickers/PickerDay";
 
 // Legendenkomponenten 
 const messgebietStil = {
@@ -58,24 +63,87 @@ const histogramm = { // Definiert das Histogramm mit festen Klassen und erfunden
     }, // Beendet die Zuordnung der Felder.
 }; // Beendet die Diagrammdefinition.
 
-// Infoabfrage fuer die Explorer Map // 
-function zeigeInfo(feature, layer) { 
-    const messungen = messdaten.filter(
-        (messung) => messung.location_id === feature.properties.hystreet_location_id
+
+// Filter nach neustem Datenstand //
+const sortierteMessdaten = messdaten.toSorted(
+    (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
+);
+
+const startDatum = dayjs(sortierteMessdaten[0].timestamp);
+const aeltestesDatum = dayjs(sortierteMessdaten.at(-1).timestamp);
+
+// Filter Messungen die gerade darauf gehovert wird //
+function getMessungen(location_id) {
+    return messdaten.filter(
+        (messung) => messung.location_id === location_id
     );
-
-    const letzteMessung = messungen.toSorted(
-        (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
-    )[0];
-
-    layer.bindTooltip(`
-        <b>Name:</b> ${letzteMessung.location_name} </br>
-        <b>Anzahl Passanten:</b> ${letzteMessung.pedestrians_count} </br>
-        <b>Datum:</b> ${letzteMessung.day}.${letzteMessung.month}.${letzteMessung.year}`); 
 }
 
+// Infoabfrage fuer die Explorer Map // 
+function zeigeInfo(feature, layer, datum) {
+
+    layer.on("mouseover", () => {
+
+        const tagesMessungen = sortierteMessdaten.filter(
+            (messung) =>
+                messung.location_id ===
+                feature.properties.hystreet_location_id
+                &&
+                dayjs(messung.timestamp).isSame(datum, "day")
+        );
+
+        if (tagesMessungen.length === 0) {
+            layer.bindTooltip("Keine Messdaten vorhanden");
+            layer.openTooltip();
+            return;
+        }
+
+        const anzahlPassanten = tagesMessungen.reduce(
+            (summe, messung) => summe + messung.pedestrians_count,
+            0
+        );
+
+        layer.bindTooltip(`
+            <b>Name:</b> ${tagesMessungen[0].location_name} <br>
+            <b>Anzahl Passanten:</b> ${anzahlPassanten} <br>
+            <b>Datum:</b> ${tagesMessungen[0].day}.${tagesMessungen[0].month}.${tagesMessungen[0].year}
+        `);
+
+        layer.openTooltip();
+    });
+}
+
+function TagMitPunkt(props) {
+  const { day, outsideCurrentMonth, messdaten, ...andereProps } = props;
+
+  // Prüfen, ob mindestens ein Datensatz zum Kalendertag passt
+  const hatMessung = messdaten.some((messung) =>
+    dayjs(messung.timestamp).isSame(day, "day")
+  );
+
+  return (
+    <Badge
+      color="primary"
+      variant="dot"
+      invisible={!hatMessung || outsideCurrentMonth}
+      overlap="circular"
+      anchorOrigin={{
+        vertical: "bottom",
+        horizontal: "right",
+      }}
+    >
+      <PickerDay
+        {...andereProps}
+        day={day}f
+        outsideCurrentMonth={outsideCurrentMonth}
+      />
+    </Badge>
+  );
+}
 
 export function Explorer() { // Stellt die Explorer-Seite für die Navigation der App bereit.
+    const [datum, setDatum] = useState(startDatum);
+
     return ( // Beginnt mit dem Aufbau der sichtbaren Seite.
         <main className="main explorer-layout">{/* Ordnet Karte und Diagramm untereinander an. */}
             <h2>Explorer</h2>{/* Nennt die aktive Ansicht. */}
@@ -85,21 +153,37 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                 <div className="explorer-kartenrahmen">{/* Bietet Platz für die Karte und den Nordhinweis. */}
                     <MapContainer className="explorer-karte" center={ausschnitt.getCenter()} zoom={15} zoomControl={false}>{/* Zeigt alle Messgebiete und überlässt die Position des Zooms dem ZoomControl. */}
                         <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='Hinergrund: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />{/* Lädt die Hintergrundkarte im Browser und nennt ihre Quelle. */}
-                        <GeoJSON data={messflaechen} style={messgebietStil}  attribution='Messgebiete: <a href="https://data.stadt-zuerich.ch/dataset/hystreet_fussgaengerfrequenzen">Open Data Zürich</a>'
-                        onEachFeature={zeigeInfo}
+                        <GeoJSON
+                            key={datum.format("YYYY-MM-DD")}
+                            data={messflaechen}
+                            style={messgebietStil}
+                            onEachFeature={(feature, layer) =>
+                                zeigeInfo(feature, layer, datum)
+                            }
                         />{/* Zeichnet die vier Umrisse aus dem GeoJSON. */}
                         <ZoomControl position="bottomleft" />{/* Platziert die Plus- und Minustasten unten rechts. */}                       
                         <ScaleControl position="bottomleft" imperial={false} />{/* Zeigt unten rechts den metrischen Massstab. */}
                     </MapContainer>{/* Schliesst die Leaflet-Karte. */}
                     <img className="explorer-nord" src="src/assets/nordpfeil 1.svg" alt="Nordpfeil"/>{/* Kennzeichnet die Nordrichtung der Karte. */}
                 </div>{/* Schliesst den Kartenrahmen. */}
-                <Kalender />{/* Zeigt den Kalender als Vorlage für die spätere Datumswahl. */}
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <DateCalendar defaultValue={startDatum} maxDate={startDatum} minDate={aeltestesDatum}
+                        slots={{
+                            day: TagMitPunkt,
+                        }}
+                        slotProps={{
+                            day: {
+                            messdaten: deineMessdaten,
+                            },
+                        }}
+                    onChange={(neuesDatum) => setDatum(neuesDatum)}/>
+                </LocalizationProvider>{/* Zeigt den Kalender als Vorlage für die spätere Datumswahl. */}
                 </div>{/* Schliesst die gemeinsame Zeile von Karte und Kalender. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
                    <span className="explorer-legende">
                         <span
                             className="explorer-legendensymbol"
-                            style={{
+                            style={{    
                                 borderColor: messgebietStil.color,
                                 backgroundColor: messgebietStil.fillColor,
                             }}
