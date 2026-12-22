@@ -13,15 +13,8 @@ import { useState } from "react";
 import Badge from "@mui/material/Badge";
 import { PickerDay } from "@mui/x-date-pickers/PickerDay";
 import { ExplorerKarte } from "../grafiken/ExplorerKarte.jsx"; // Importiert die Karte mit den Messgebieten.
-
-
-// Legendenkomponenten 
-const messgebietStil = {
-    color: "#a93832",       // Farbe des Umrisses
-    fillColor: "#f0d4d3",   // Farbe der Füllung
-    fillOpacity: 0.4,        // Deckende Füllung für dieselbe Farbe in Karte und Legende
-    weight: 2,             // Breite des Umrisses auf der Karte
-};
+import { messgebietStil } from "../utils/kartenStil.js";
+import { messgebietLegende } from "../grafiken/ExplorerLegende.jsx"; // Importiert die Legende für die Messgebiete.
 
 // Filter nach neustem Datenstand //
 const sortierteMessdaten = messdaten.toSorted(
@@ -119,9 +112,9 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
 
     return ( // Beginnt mit dem Aufbau der sichtbaren Seite.
         <main className="main explorer-layout">{/* Ordnet Karte und Diagramm untereinander an. */}
-            <h2>Explorer</h2>{/* Nennt die aktive Ansicht. */}
+            <h2>Daten Explorer</h2>{/* Nennt die aktive Ansicht. */}
             <section className="explorer-panel" aria-labelledby="explorer-karte-titel">{/* Gruppiert die Karte mit ihrem Titel. */}
-                <h3 id="explorer-karte-titel">Messgebiete an der Bahnhofstrasse</h3>{/* Beschreibt den Kartenausschnitt. */}
+                <h3 id="explorer-karte-titel">Messgebiete in der Stadtzürich</h3>{/* Beschreibt den Kartenausschnitt. */}
                 <div className="explorer-karte-kalender">{/* Ordnet Karte und Kalender nebeneinander an. */}
                 <ExplorerKarte                           
                 // links vom = 	Name des Props, unter dem die Karte den Wert erhält
@@ -149,21 +142,11 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                             }
                         }}
                     />
-                </LocalizationProvider>{/* Zeigt den Kalender als Vorlage für die spätere Datumswahl. */}
+                </LocalizationProvider>
                 </div>{/* Schliesst die gemeinsame Zeile von Karte und Kalender. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
-                   <span className="explorer-legende">
-                        <span
-                            className="explorer-legendensymbol"
-                            style={{    
-                                borderColor: messgebietStil.color,
-                                backgroundColor: messgebietStil.fillColor,
-                            }}
-                            aria-hidden="true"
-                        />
-                        Messgebiet
-                    </span>
-                    </div>{/* Schliesst den Kartenfuss. */}
+                    <explorer-legende>{messgebietLegende}</explorer-legende>{/* Zeigt die Legende für die Messgebiete. */}
+                </div>{/* Schliesst den Kartenfuss. */}
             </section>{/* Beendet den Kartenabschnitt. */}
             <section className="explorer-panel" aria-labelledby="explorer-histogramm-titel">{/* Gruppiert Histogramm und Altersanteile. */}
                 <div className="explorer-diagrammkopf">{/* Platziert Titel und Hinweis auf Beispielwerte nebeneinander. */}

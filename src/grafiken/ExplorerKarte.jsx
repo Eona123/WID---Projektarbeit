@@ -2,16 +2,10 @@ import { geoJSON } from "leaflet"; // Bestimmt den Kartenausschnitt aus den Umri
 import { GeoJSON, MapContainer, ScaleControl, TileLayer, ZoomControl } from "react-leaflet"; // Liefert die React-Komponenten für Karte, Flächen und Kartenbedienung.
 import messflaechen from "../assets/hystreet_locations.json"; // Importiert die vier Messgebiete direkt aus der lokalen Datei.
 import messdaten from "../../backend/data/Teildatensatz.json";
-import { useState } from "react";
 import dayjs from "dayjs";
+import { messgebietStil } from "../utils/kartenStil.js";
 
-// Legendenkomponenten 
-const messgebietStil = {
-    color: "#a93832",       // Farbe des Umrisses
-    fillColor: "#f0d4d3",   // Farbe der Füllung
-    fillOpacity: 0.4,        // Deckende Füllung für dieselbe Farbe in Karte und Legende
-    weight: 2,             // Breite des Umrisses auf der Karte
-};
+
 // Kartenausschnitt
 const ausschnitt = geoJSON(messflaechen).getBounds(); // Berechnet die kleinste Kartenbegrenzung, die alle vier Messgebiete umfasst.
 
@@ -69,5 +63,22 @@ export function ExplorerKarte({ datum, sortierteMessdaten }) {
                     </MapContainer>{/* Schliesst die Leaflet-Karte. */}
                     <img className="explorer-nord" src="src/assets/nordpfeil 1.svg" alt="Nordpfeil"/>{/* Kennzeichnet die Nordrichtung der Karte. */}
         </div>
+    );
+}
+
+
+export function ExplorerLegende({ messgebietStil }) {
+    return (
+        <span className="explorer-legende">
+            <span
+                className="explorer-legendensymbol"
+                style={{    
+                    borderColor: messgebietStil.color,
+                    backgroundColor: messgebietStil.fillColor,
+                }}
+                aria-hidden="true"
+            />
+            Messgebiet
+        </span>
     );
 }
