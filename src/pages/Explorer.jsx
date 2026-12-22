@@ -13,6 +13,8 @@ import { ExplorerKarte } from "../grafiken/ExplorerKarte.jsx"; // Importiert die
 import { messgebietStil } from "../utils/kartenStil.js";
 import { ExplorerLegende } from "../grafiken/ExplorerKarte.jsx"; // Importiert die Legende für die Messgebiete.
 import { ExplorerKalender } from "../components/ExplorerKalender.jsx"; // Importiert den Kalender für die Auswahl des Datums.
+import { histogramm } from "../grafiken/ExplorerHistogramm.jsx"; // Importiert die statische Vorschau des Histogramms.
+
 
 // Filter nach neustem Datenstand //
 const sortierteMessdaten = messdaten.toSorted(
@@ -22,53 +24,15 @@ const sortierteMessdaten = messdaten.toSorted(
 // Definition der Start- und Enddaten für die Kalenderkomponente
 const startDatum = dayjs(sortierteMessdaten[0].timestamp);
 const aeltestesDatum = dayjs(sortierteMessdaten.at(-1).timestamp);
+const startID = sortierteMessdaten[0].location_id; // Startet die Anzeige mit dem ersten Messgebiet.
 
-
-// Histogramm mit Beispielwerten //
-const histogramm = { // Definiert das Histogramm mit festen Klassen und erfundenen Häufigkeiten.
-    $schema: "https://vega.github.io/schema/vega-lite/v6.json", // Bezeichnet die verwendete Version von Vega-Lite.
-    description: "Histogramm der Passanten pro Messstunde mit Beispielwerten", // Beschreibt das Diagramm für assistive Technologien.
-    width: "container", // Passt die Breite an den verfügbaren Platz an.
-    height: 190, // Legt die Höhe des Diagramms in Pixeln fest.
-    autosize: { type: "fit", contains: "padding" }, // Rechnet Achsen und Abstände in die verfügbare Grösse ein.
-    data: { // Enthält die lokalen Beispielwerte für die Balken.
-        values: [ // Jede Zeile beschreibt eine Klasse mit Untergrenze, Obergrenze und Anzahl Stunden.
-            { von: 0, bis: 2000, stunden: 31 }, // Erste Klasse mit 31 Beispielstunden.
-            { von: 2000, bis: 4000, stunden: 78 }, // Zweite Klasse mit 78 Beispielstunden.
-            { von: 4000, bis: 6000, stunden: 66 }, // Dritte Klasse mit 66 Beispielstunden.
-            { von: 6000, bis: 8000, stunden: 44 }, // Vierte Klasse mit 44 Beispielstunden.
-            { von: 8000, bis: 10000, stunden: 22 }, // Fünfte Klasse mit 22 Beispielstunden.
-            { von: 10000, bis: 12000, stunden: 12 }, // Sechste Klasse mit 12 Beispielstunden.
-            { von: 12000, bis: 14000, stunden: 5 }, // Siebte Klasse mit 5 Beispielstunden.
-            { von: 14000, bis: 16000, stunden: 3 }, // Achte Klasse mit 3 Beispielstunden.
-            { von: 16000, bis: 18000, stunden: 1 }, // Neunte Klasse mit einer Beispielstunde.
-        ], // Beendet die Liste der Klassen.
-    }, // Beendet die Datendefinition.
-    mark: { type: "bar", orient: "vertical", color: "#416986", stroke: "#ffffff" }, // Zeichnet senkrechte blaue Balken mit dünner weisser Trennlinie.
-    encoding: { // Ordnet die Felder des Datensatzes den Achsen zu.
-        x: { // Verwendet die Untergrenze als linke Seite des Balkens.
-            field: "von", // Liest die Untergrenze aus jeder Zeile.
-            type: "quantitative", // Behandelt die Werte als Zahlen.
-            title: "Personen pro Messstunde", // Beschriftet die horizontale Achse mit ihrer Einheit.
-            scale: { domain: [0, 18000], nice: false }, // Hält den dargestellten Bereich der X-Achse fest.
-            axis: { tickCount: 6, format: "d" }, // Zeigt wenige Achsenwerte als ganze Zahlen an.
-        }, // Beendet die Einstellung der X-Achse.
-        x2: { field: "bis" }, // Verwendet die Obergrenze als rechte Seite des Balkens.
-        y: { // Steuert die Höhe der Balken.
-            field: "stunden", // Liest die Häufigkeit der Messstunden aus jeder Zeile.
-            type: "quantitative", // Behandelt die Anzahl Stunden als Zahl.
-            title: "Anzahl Messstunden", // Beschriftet die vertikale Achse.
-            scale: { domain: [0, 100], nice: false }, // Legt für die Beispielansicht eine feste Y-Achse fest.
-        }, // Beendet die Einstellung der Y-Achse.
-        y2: { datum: 0 }, // Lässt jeden Balken auf der Nulllinie beginnen.
-    }, // Beendet die Zuordnung der Felder.
-}; // Beendet die Diagrammdefinition.
 
 
 // ---------------- Explorer-Seite ---------------- //
 export function Explorer() { // Stellt die Explorer-Seite für die Navigation der App bereit.
     const [datum, setDatum] = useState(startDatum);
     const [easterEggAktiv, setEasterEggAktiv] = useState(false);
+    const [standortID, setStandortID] = useState(startID);
 
     return ( // Beginnt mit dem Aufbau der sichtbaren Seite.
         <main className="main explorer-layout">{/* Ordnet Karte und Diagramm untereinander an. */}
@@ -81,7 +45,8 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                     // links vom = 	Name des Props, unter dem die Karte den Wert erhält
                     // rechts vom = 	Bestehende Variable aus dem Explorer 
                     datum={datum}                            // Variabeln die Explorer Karte entgegennehmen möchte//
-                    sortierteMessdaten={sortierteMessdaten} />{/*// Variabeln die Explorer Karte entgegennehmen möchte*/}
+                    sortierteMessdaten={sortierteMessdaten} 
+                    setStandortID={setStandortID} />{/*// Variabeln die Explorer Karte entgegennehmen möchte*/}
                     <ExplorerKalender
                     datum={datum}
                     startDatum={startDatum}
@@ -93,7 +58,8 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                     />{/*// Variabeln die Explorer Kalender entgegennehmen möchte*/}
                 </div>{/* Schliesst die gemeinsame Zeile von Karte und Kalender. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
-                    <ExplorerLegende messgebietStil={messgebietStil} />
+                    <ExplorerLegende 
+                    messgebietStil={messgebietStil} />
                 </div>{/* Schliesst den Kartenfuss. */}
             </section>{/* Beendet den Kartenabschnitt. */}
 
@@ -102,7 +68,11 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                     <h3 id="explorer-histogramm-titel">Verteilung am Standort</h3>{/* Benennt die Auswertung unter der Karte. */}
                     <span>Beispielwerte</span>{/* Kennzeichnet die frei gewählten Histogrammdaten. */}
                 </div>{/* Schliesst den Kopf des Diagramms. */}
-                <VegaChart spec={histogramm} />{/* Zeichnet die statische Vorschau des Histogramms. */}
+                <ExplorerHistogramm 
+                datum={datum}
+                sortierteMessdaten={sortierteMessdaten}
+                setStandortID={setStandortID}
+                />
                 <dl className="explorer-alter">{/* Reserviert Platz für die Altersanteile einer späteren Auswahl. */}
                     <dt>Erwachsene</dt>{/* Beschriftet den Anteil der Erwachsenen. */}
                     <dd>–</dd>{/* Zeigt bis zur Umsetzung der Auswertung einen Platzhalter. */}

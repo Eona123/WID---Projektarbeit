@@ -9,7 +9,7 @@ import { messgebietStil } from "../utils/kartenStil.js";
 const ausschnitt = geoJSON(messflaechen).getBounds(); // Berechnet die kleinste Kartenbegrenzung, die alle vier Messgebiete umfasst.
 
 // Infoabfrage fuer die Explorer Map // 
-function zeigeInfo(feature, layer, datum, sortierteMessdaten) {
+function zeigeInfo(feature, layer, datum, sortierteMessdaten, setStandortID) {
 
     layer.on("mouseover", () => {
 
@@ -39,11 +39,15 @@ function zeigeInfo(feature, layer, datum, sortierteMessdaten) {
         `);
 
         layer.openTooltip();
+        
+        layer.on("click", () => {
+            setStandortID(feature.properties.hystreet_location_id);
+        });
     });
 }
 
 
-export function ExplorerKarte({ datum, sortierteMessdaten }) {
+export function ExplorerKarte({ datum, sortierteMessdaten, setStandortID }) {
     return (
         <div className="explorer-kartenrahmen">{/* Begrenzt die Karte und positioniert den Nordpfeil. */}
                 
@@ -54,7 +58,7 @@ export function ExplorerKarte({ datum, sortierteMessdaten }) {
                             data={messflaechen}
                             style={messgebietStil}
                             onEachFeature={(feature, layer) =>
-                                zeigeInfo(feature, layer, datum, sortierteMessdaten)
+                                zeigeInfo(feature, layer, datum, sortierteMessdaten, setStandortID)
                             }
                         />{/* Zeichnet die vier Umrisse aus dem GeoJSON. */}
                         <ZoomControl position="bottomleft" />{/* Platziert die Plus- und Minustasten unten rechts. */}                       
