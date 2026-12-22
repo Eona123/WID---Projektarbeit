@@ -39,10 +39,11 @@ function zeigeInfo(feature, layer, datum, sortierteMessdaten, setStandortID) {
         `);
 
         layer.openTooltip();
-        
-        layer.on("click", () => {
-            setStandortID(feature.properties.hystreet_location_id);
-        });
+
+    layer.on("click", () => {
+        setStandortID(feature.properties.hystreet_location_id);
+        console.log("StandortID gesetzt auf:", feature.properties.hystreet_location_id);   
+    });
     });
 }
 

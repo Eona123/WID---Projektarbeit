@@ -13,14 +13,17 @@ import { ExplorerKarte } from "../grafiken/ExplorerKarte.jsx"; // Importiert die
 import { messgebietStil } from "../utils/kartenStil.js";
 import { ExplorerLegende } from "../grafiken/ExplorerKarte.jsx"; // Importiert die Legende für die Messgebiete.
 import { ExplorerKalender } from "../components/ExplorerKalender.jsx"; // Importiert den Kalender für die Auswahl des Datums.
-import { histogramm } from "../grafiken/ExplorerHistogramm.jsx"; // Importiert die statische Vorschau des Histogramms.
-
+import { ExplorerHistogramm } from "../grafiken/ExplorerHistogramm.jsx"; // Importiert das Histogramm für die Darstellung der Messwerte.
 
 // Filter nach neustem Datenstand //
 const sortierteMessdaten = messdaten.toSorted(
     (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
 );
+const testMessungen = sortierteMessdaten.filter((messung) =>
+    dayjs(messung.timestamp).isSame(dayjs("2025-07-16"), "day")
+);
 
+console.log("Messungen am 16. Juli:", testMessungen);
 // Definition der Start- und Enddaten für die Kalenderkomponente
 const startDatum = dayjs(sortierteMessdaten[0].timestamp);
 const aeltestesDatum = dayjs(sortierteMessdaten.at(-1).timestamp);
@@ -65,13 +68,13 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
 
             <section className="explorer-panel" aria-labelledby="explorer-histogramm-titel">{/* Gruppiert Histogramm und Altersanteile. */}
                 <div className="explorer-diagrammkopf">{/* Platziert Titel und Hinweis auf Beispielwerte nebeneinander. */}
-                    <h3 id="explorer-histogramm-titel">Verteilung am Standort</h3>{/* Benennt die Auswertung unter der Karte. */}
+                    <h3 id="explorer-histogramm-titel">Personenverteilung am Standort</h3>{/* Benennt die Auswertung unter der Karte. */}
                     <span>Beispielwerte</span>{/* Kennzeichnet die frei gewählten Histogrammdaten. */}
                 </div>{/* Schliesst den Kopf des Diagramms. */}
                 <ExplorerHistogramm 
                 datum={datum}
                 sortierteMessdaten={sortierteMessdaten}
-                setStandortID={setStandortID}
+                standortID={standortID}
                 />
                 <dl className="explorer-alter">{/* Reserviert Platz für die Altersanteile einer späteren Auswahl. */}
                     <dt>Erwachsene</dt>{/* Beschriftet den Anteil der Erwachsenen. */}
