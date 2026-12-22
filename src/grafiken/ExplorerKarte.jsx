@@ -68,6 +68,6 @@ export function ExplorerKarte({ datum, sortierteMessdaten }) {
                         <ScaleControl position="bottomleft" imperial={false} />{/* Zeigt unten rechts den metrischen Massstab. */}
                     </MapContainer>{/* Schliesst die Leaflet-Karte. */}
                     <img className="explorer-nord" src="src/assets/nordpfeil 1.svg" alt="Nordpfeil"/>{/* Kennzeichnet die Nordrichtung der Karte. */}
-        </div>{/* Schliesst den Kartenrahmen. */}
+        </div>
     );
 }
