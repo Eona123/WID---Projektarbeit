@@ -5,25 +5,19 @@ import "leaflet/dist/leaflet.css"; // Lädt die Styles der Karte und der Leaflet
 import { VegaChart } from "../grafiken/VegaChart.jsx"; // Verwendet die bestehende Komponente zum Zeichnen des Diagramms.
 import "./Explorer.css"; // Lädt die Styles für diese Seite.
 import messdaten from "../../backend/data/Teildatensatz.json";
-import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs from "dayjs";
 import { useState } from "react";
 import Badge from "@mui/material/Badge";
 import { PickerDay } from "@mui/x-date-pickers/PickerDay";
 import { ExplorerKarte } from "../grafiken/ExplorerKarte.jsx"; // Importiert die Karte mit den Messgebieten.
 import { messgebietStil } from "../utils/kartenStil.js";
-import { messgebietLegende } from "../grafiken/ExplorerLegende.jsx"; // Importiert die Legende für die Messgebiete.
+import { ExplorerLegende } from "../grafiken/ExplorerKarte.jsx"; // Importiert die Legende für die Messgebiete.
+import { ExplorerKalender } from "../components/ExplorerKalender.jsx"; // Importiert den Kalender für die Auswahl des Datums.
 
 // Filter nach neustem Datenstand //
 const sortierteMessdaten = messdaten.toSorted(
     (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
 );
-// Definition der Start- und Enddaten für die Kalenderkomponente
-const startDatum = dayjs(sortierteMessdaten[0].timestamp);
-const aeltestesDatum = dayjs(sortierteMessdaten.at(-1).timestamp);
-
 
 // Komponente für die Darstellung eines Tages mit Punkt//
 function TagMitPunkt(props) {
@@ -113,41 +107,28 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
     return ( // Beginnt mit dem Aufbau der sichtbaren Seite.
         <main className="main explorer-layout">{/* Ordnet Karte und Diagramm untereinander an. */}
             <h2>Daten Explorer</h2>{/* Nennt die aktive Ansicht. */}
+
             <section className="explorer-panel" aria-labelledby="explorer-karte-titel">{/* Gruppiert die Karte mit ihrem Titel. */}
                 <h3 id="explorer-karte-titel">Messgebiete in der Stadtzürich</h3>{/* Beschreibt den Kartenausschnitt. */}
                 <div className="explorer-karte-kalender">{/* Ordnet Karte und Kalender nebeneinander an. */}
-                <ExplorerKarte                           
-                // links vom = 	Name des Props, unter dem die Karte den Wert erhält
-                // rechts vom = 	Bestehende Variable aus dem Explorer 
-                datum={datum}                            // Variabeln die Explorer Karte entgegennehmen möchte//
-                sortierteMessdaten={sortierteMessdaten} />{/*// Variabeln die Explorer Karte entgegennehmen möchte*/}
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                    <DateCalendar
-                        defaultValue={startDatum}
-                        maxDate={startDatum}
-                        minDate={aeltestesDatum}
-                        slots={{
-                            day: TagMitPunkt,
-                        }}
-                        slotProps={{
-                            day: {
-                                messdaten: messdaten,
-                                easterEggAktiv: easterEggAktiv,
-                            },
-                        }}
-                        onChange={(neuesDatum) => {
-                            if (neuesDatum && !neuesDatum.isSame(datum, "day")) {
-                                setEasterEggAktiv(true);
-                                setDatum(neuesDatum);
-                            }
-                        }}
-                    />
-                </LocalizationProvider>
+                    <ExplorerKarte                           
+                    // links vom = 	Name des Props, unter dem die Karte den Wert erhält
+                    // rechts vom = 	Bestehende Variable aus dem Explorer 
+                    datum={datum}                            // Variabeln die Explorer Karte entgegennehmen möchte//
+                    sortierteMessdaten={sortierteMessdaten} />{/*// Variabeln die Explorer Karte entgegennehmen möchte*/}
+                    <ExplorerKalender
+                    datum={datum}                            // Variabeln die Explorer Kalender entgegennehmen möchte//
+                    setDatum={setDatum}                      // Variabeln die Explorer Kalender entgegennehmen möchte//
+                    sortierteMessdaten={sortierteMessdaten}  // Variabeln die Explorer Kalender entgegennehmen möchte//
+                    easterEggAktiv={easterEggAktiv}          // Variabeln die Explorer Kalender entgegennehmen möchte//
+                    setEasterEggAktiv={setEasterEggAktiv}    // Variabeln die Explorer Kalender entgegennehmen möchte//
+                    />{/*// Variabeln die Explorer Kalender entgegennehmen möchte*/}
                 </div>{/* Schliesst die gemeinsame Zeile von Karte und Kalender. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
-                    <explorer-legende>{messgebietLegende}</explorer-legende>{/* Zeigt die Legende für die Messgebiete. */}
+                    <ExplorerLegende messgebietStil={messgebietStil} />
                 </div>{/* Schliesst den Kartenfuss. */}
             </section>{/* Beendet den Kartenabschnitt. */}
+
             <section className="explorer-panel" aria-labelledby="explorer-histogramm-titel">{/* Gruppiert Histogramm und Altersanteile. */}
                 <div className="explorer-diagrammkopf">{/* Platziert Titel und Hinweis auf Beispielwerte nebeneinander. */}
                     <h3 id="explorer-histogramm-titel">Verteilung am Standort</h3>{/* Benennt die Auswertung unter der Karte. */}

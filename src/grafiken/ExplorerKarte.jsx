@@ -1,7 +1,6 @@
 import { geoJSON } from "leaflet"; // Bestimmt den Kartenausschnitt aus den Umrissen der Messgebiete.
 import { GeoJSON, MapContainer, ScaleControl, TileLayer, ZoomControl } from "react-leaflet"; // Liefert die React-Komponenten für Karte, Flächen und Kartenbedienung.
 import messflaechen from "../assets/hystreet_locations.json"; // Importiert die vier Messgebiete direkt aus der lokalen Datei.
-import messdaten from "../../backend/data/Teildatensatz.json";
 import dayjs from "dayjs";
 import { messgebietStil } from "../utils/kartenStil.js";
 
