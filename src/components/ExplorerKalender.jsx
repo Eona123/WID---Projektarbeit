@@ -44,7 +44,7 @@ function TagMitPunkt(props) {
 }
 
 
-export function ExplorerKalender({ datum, startDatum, aeltestesDatum, sortierteMessdaten, easterEggAktiv, setEasterEggAktiv }) {
+export function ExplorerKalender({ datum, setDatum, startDatum, aeltestesDatum, sortierteMessdaten, easterEggAktiv, setEasterEggAktiv }) {
     return (
         <div className="explorer-kalenderrahmen">
             <LocalizationProvider dateAdapter={AdapterDayjs}>
