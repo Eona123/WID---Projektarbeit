@@ -52,8 +52,7 @@ function zeigeInfo(feature, layer, datum, sortierteMessdaten) {
 
 export function ExplorerKarte({ datum, sortierteMessdaten }) {
     return (
-        <div>
-            <div className="explorer-karte-kalender">{/* Ordnet Karte und Kalender nebeneinander an. */}
+        <div className="explorer-kartenrahmen">{/* Begrenzt die Karte und positioniert den Nordpfeil. */}
                 
                     <MapContainer className="explorer-karte" center={ausschnitt.getCenter()} zoom={15} zoomControl={false}>{/* Zeigt alle Messgebiete und überlässt die Position des Zooms dem ZoomControl. */}
                         <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='Hinergrund: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />{/* Lädt die Hintergrundkarte im Browser und nennt ihre Quelle. */}
@@ -69,7 +68,6 @@ export function ExplorerKarte({ datum, sortierteMessdaten }) {
                         <ScaleControl position="bottomleft" imperial={false} />{/* Zeigt unten rechts den metrischen Massstab. */}
                     </MapContainer>{/* Schliesst die Leaflet-Karte. */}
                     <img className="explorer-nord" src="src/assets/nordpfeil 1.svg" alt="Nordpfeil"/>{/* Kennzeichnet die Nordrichtung der Karte. */}
-                </div>{/* Schliesst den Kartenrahmen. */}
-            </div>
+        </div>{/* Schliesst den Kartenrahmen. */}
     );
 }
