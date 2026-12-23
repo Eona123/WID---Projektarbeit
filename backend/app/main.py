@@ -1,4 +1,4 @@
-"""FastAPI-App für die Grafiken der Fokusfrage und den Tagesgang-Vergleich.
+"""FastAPI-App für die Grafiken der Fokusfrage und den Explorer.
 
 Start (im Ordner backend/):  .venv\\Scripts\\uvicorn app.main:app
 Nach Änderungen an Python-Dateien neu starten (--reload funktioniert unter Windows nicht zuverlässig).
@@ -24,7 +24,14 @@ Tagestyp = Literal["Werktag Schulzeit", "Werktag Schulferien", "Samstag", "Sonnt
 
 
 def antwort(tabelle):
-    """Tabelle als JSON-Liste schicken (leere Werte werden zu null)."""
+    """Wandelt eine Pandas-Tabelle in eine JSON-Antwort um.
+
+    Args:
+        tabelle: DataFrame mit den zurückzugebenden Zeilen.
+
+    Returns:
+        HTTP-Antwort mit einer JSON-Liste; fehlende Werte werden zu null.
+    """
     return Response(tabelle.to_json(orient="records", force_ascii=False), media_type="application/json")
 
 
@@ -32,7 +39,16 @@ def antwort(tabelle):
 def effekt(compare: Literal["Regen", "bedeckt"] = "Regen",
            location: Literal["alle", "Nord", "Mitte", "Süd"] = "alle",
            by: Literal["tagestyp", "standort"] = "tagestyp"):
-    """Veränderung bei Regen bzw. bedeckt gegenüber Sonne in %, pro Zone und Tagestyp (oder Standort)."""
+    """Berechnet die Veränderung gegenüber Sonne pro Zone und Gruppe.
+
+    Args:
+        compare: Vergleichswetter Regen oder bedeckt.
+        location: Standort Nord, Mitte, Süd oder alle.
+        by: Gruppierung nach Tagestyp oder Standort.
+
+    Returns:
+        JSON-Liste mit Zone, Gruppe, Effekt in Prozent und Anzahl Vergleichsstunden.
+    """
     d = df[df.fokus & df.stunde.between(10, 19) & df.wetter.isin(["Sonne", compare])]
     if location != "alle":
         d = d[d.L == location]
@@ -56,7 +72,14 @@ def effekt(compare: Literal["Regen", "bedeckt"] = "Regen",
 
 @app.get("/api/focus/zone-profile")
 def zonen_tagesgang(daytype: Tagestyp = "Samstag"):
-    """Tagesgang pro Zone: mittlere Passanten pro Stunde bei Sonne und bei Regen, n = Regenstunden."""
+    """Berechnet den mittleren Tagesgang pro Zone für Sonne und Regen.
+
+    Args:
+        daytype: Gewählter Tagestyp.
+
+    Returns:
+        JSON-Liste mit Stunde, Zone, mittleren Passantenzahlen und Anzahl Regenstunden.
+    """
     d = df[df.fokus & (df.tag == daytype) & df.stunde.between(7, 21) & df.wetter.isin(["Sonne", "Regen"])]
     lang = d.melt(id_vars=["stunde", "wetter"], value_vars=["west", "mitte", "ost"], var_name="zone")
     t = lang.pivot_table(index=["stunde", "zone"], columns="wetter", values="value", aggfunc="mean").round()

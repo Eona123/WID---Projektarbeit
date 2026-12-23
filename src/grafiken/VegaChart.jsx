@@ -5,6 +5,10 @@ import embed from "vega-embed";
 
 // Zeichnet eine Vega-Lite-Spezifikation (z. B. aus Altair) in ein <div>
 // onClick (optional) bekommt die Datenzeile der angeklickten Markierung
+/**
+ * Zeichnet eine Vega-Lite-Spezifikation und gibt angeklickte Daten optional weiter.
+ * @param {object} props Spezifikation und optionaler Klick-Handler.
+ */
 export function VegaChart({ spec, onClick }) {
     const container = useRef(null);
 

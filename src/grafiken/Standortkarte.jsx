@@ -5,6 +5,11 @@ import { STANDORTE } from "./diagramme.js";
 // ---------------- Standortkarte (React-Leaflet) ---------------- //
 
 // Farbe nach Regeneffekt: je stärker der Rückgang, desto dunkler das Rot (grau = keine Werte)
+/**
+ * Ordnet einem Regeneffekt eine Kartenfarbe zu; fehlende Werte werden grau.
+ * @param {number|null|undefined} effekt Veränderung in Prozent.
+ * @returns {string} CSS-Farbwert.
+ */
 function farbe(effekt) {
     if (effekt == null) return "#cfcfc8";
     if (effekt <= -15) return "#a50f15";
@@ -15,6 +20,10 @@ function farbe(effekt) {
 
 // Ein Kreis pro Standort; Füllung = Regeneffekt, Klick wählt den Standort, Popup zeigt den Wert
 // effekte = Antwort von /api/focus/effect?by=standort
+/**
+ * Zeigt Regeneffekte als anklickbare Standortmarker.
+ * @param {object} props Effektwerte, gewählter Standort und Auswahlfunktion.
+ */
 export function Standortkarte({ effekte, standort, onSelect }) {
     const effekt = (name) => effekte.find((r) => r.L === name && r.zone === "alle")?.effekt;
     const text = (name) => (effekt(name) == null ? "keine Vergleichswerte" : `${effekt(name)} % bei Regen`);

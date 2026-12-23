@@ -11,6 +11,10 @@ const GRUPPIERUNGEN = ["Standort", "Zone", "Wetter", "Tagestyp"];
 
 // ---------------- Function ---------------- //
 
+/**
+ * Zeigt den Tagesgang-Vergleich; die Komponente ist derzeit nicht eingebunden.
+ * Ihr bisheriger Endpunkt /daily-profile wurde entfernt und müsste ersetzt werden.
+ */
 export function TagesgangVergleich() {
     const [gruppierung, setGruppierung] = useState("Standort");
 

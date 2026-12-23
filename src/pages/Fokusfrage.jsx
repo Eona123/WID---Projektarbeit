@@ -11,6 +11,7 @@ import "../App.css";
 
 // ---------------- Kennzahlenkarte (MUI Card) ---------------- //
 
+/** Zeigt eine Kennzahl mit Titel und erklärendem Text. */
 function Kennzahlenkarte({ titel, wert, text }) {
     return (
         <Card variant="outlined" className="kennzahlenkarte">
@@ -25,6 +26,7 @@ function Kennzahlenkarte({ titel, wert, text }) {
 
 // ---------------- Function ---------------- //
 
+/** Verwaltet die Filter und zeigt Kennzahlen, Karte und Diagramme der Fokusfrage. */
 export function Fokusfrage () {
     const [standort, setStandort] = useState("alle");
     const [tagestyp, setTagestyp] = useState("Samstag");

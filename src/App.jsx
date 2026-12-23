@@ -9,6 +9,7 @@ import { Explorer } from "./pages/Explorer";
 
 // ---------------- Function ---------------- //
 
+/** Zeigt die Navigation und die ausgewählte Fokus- oder Exploreransicht. */
 function App() {
     const [ansicht, setAnsicht] = useState("fokus");
 

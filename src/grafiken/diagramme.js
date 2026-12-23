@@ -26,6 +26,11 @@ export const STANDORTE = [
 const zahl = (x) => (x == null ? "–" : x.toFixed(1));
 
 // Spannweite "a bis b" aus einer Liste von Werten (fehlende Werte werden übersprungen)
+/**
+ * Formatiert den kleinsten und grössten vorhandenen Wert einer Liste.
+ * @param {Array<number|null>} liste Werte mit möglichen Lücken.
+ * @returns {string} Spannweite oder Gedankenstrich, falls kein Wert vorhanden ist.
+ */
 function spanne(liste) {
   const w = liste.filter((x) => x != null);
   if (!w.length) return "–";
@@ -34,6 +39,11 @@ function spanne(liste) {
 
 // Werte für die drei Karten, berechnet aus den Daten (alle Standorte)
 // zeilen = Antwort von /api/focus/effect (Regen, alle Standorte, nach Tagestyp)
+/**
+ * Bereitet die drei Kennzahlenkarten aus den Effekten nach Tagestyp auf.
+ * @param {Array<object>} zeilen Antwort des Endpunkts focus/effect.
+ * @returns {Array<object>} Titel, Wert und Erklärung je Kennzahlenkarte.
+ */
 export function kennzahlen(zeilen) {
   const effekt = (tag, zone = "alle") => zeilen.find((r) => r.tag === tag && r.zone === zone)?.effekt ?? null;
 
@@ -69,6 +79,14 @@ export function kennzahlen(zeilen) {
 // V1 Regeneffekt nach Zone und Tagestyp (gruppierte Balken)
 // zeilen = Antwort von /api/focus/effect für Standort und Vergleich
 // vergleich = "Regen" oder "bedeckt", zone = null (alle Zonen) oder "west"/"mitte"/"ost"
+/**
+ * Erstellt die Vega-Lite-Spezifikation des Regeneffekts nach Tagestyp und Zone.
+ * @param {Array<object>} zeilen Effektwerte aus dem Backend.
+ * @param {string} standort Gewählter Standort.
+ * @param {string} vergleich Vergleichswetter.
+ * @param {string|null} zone Gewählte Zone oder null für alle.
+ * @returns {object} Vega-Lite-Spezifikation.
+ */
 export function v1Spec(zeilen, standort, vergleich, zone) {
   const daten = zeilen
     .filter((r) => r.zone !== "alle" && (!zone || r.zone === zone))
@@ -101,6 +119,12 @@ export function v1Spec(zeilen, standort, vergleich, zone) {
 // V2 Strassenquerschnitt: Standort x Zone, Farbe = Regeneffekt
 // Ein Klick auf eine Zone wählt sie aus (siehe onClick in pages/Fokusfrage.jsx); die gewählte Zone bekommt einen Rahmen
 // zeilen = Antwort von /api/focus/effect?by=standort
+/**
+ * Erstellt die Spezifikation des anklickbaren Strassenquerschnitts.
+ * @param {Array<object>} zeilen Effektwerte je Standort und Zone.
+ * @param {string|null} zone Gewählte Zone oder null für alle.
+ * @returns {object} Vega-Lite-Spezifikation.
+ */
 export function v2Spec(zeilen, zone) {
   const daten = zeilen
     .filter((r) => r.zone !== "alle")
@@ -130,6 +154,13 @@ export function v2Spec(zeilen, zone) {
 // V3 Tagesgang pro Zone: eine Linie für Sonne, eine für Regen
 // zeilen = Antwort von /api/focus/zone-profile für den Tagestyp
 // zone = null (alle Zonen) oder "west"/"mitte"/"ost"
+/**
+ * Erstellt die Tagesgänge für Sonne und Regen pro Zone.
+ * @param {Array<object>} zeilen Stundenmittel aus dem Backend.
+ * @param {string} tagestyp Gewählter Tagestyp für den Titel.
+ * @param {string|null} zone Gewählte Zone oder null für alle.
+ * @returns {object} Vega-Lite-Spezifikation.
+ */
 export function v3Spec(zeilen, tagestyp, zone) {
   const daten = [];
   for (const r of zeilen.filter((r) => !zone || r.zone === zone)) {
@@ -169,6 +200,12 @@ const EXPLORER_FARBEN = {
 };
 
 // Eine Linie pro Serie; Klick auf die Legende blendet Serien ein/aus (Shift-Klick für mehrere)
+/**
+ * Erstellt eine Spezifikation für den derzeit nicht eingebundenen Tagesgang-Vergleich.
+ * @param {Array<object>} daten Stundenmittel pro Serie.
+ * @param {string} gruppierung Gruppierung der Serien.
+ * @returns {object} Vega-Lite-Spezifikation.
+ */
 export function tagesgangVergleichSpec(daten, gruppierung) {
   const werte = gruppierung === "Zone" ? daten.map((d) => ({ ...d, serie: ZONE_NAME[d.serie] })) : daten;
 

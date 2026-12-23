@@ -6,6 +6,7 @@ import "../App.css";
 
 // ---------------- Function ---------------- //
 
+/** Zeigt Logo und Projekttitel im Kopfbereich. */
 export function Header () {
 
     return (

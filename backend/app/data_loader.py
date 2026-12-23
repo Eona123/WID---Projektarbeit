@@ -19,7 +19,14 @@ LUECKEN_NORD = [("2022-09-14", "2022-12-23"), ("2023-03-03", "2023-09-21")]
 
 
 def feiertage(jahr):
-    """Kantonale Feiertage Zürich als 'JJJJ-MM-TT'."""
+    """Berechnet die im Projekt berücksichtigten Zürcher Feiertage eines Jahres.
+
+    Args:
+        jahr: Kalenderjahr.
+
+    Returns:
+        Menge der Feiertage als Zeichenketten (JJJJ-MM-TT).
+    """
     ostern = pd.Timestamp(easter(jahr))
     tage = [ostern + pd.Timedelta(days=d) for d in (-2, 1, 39, 50)]  # Karfreitag, Ostermontag, Auffahrt, Pfingstmontag
     tage += [pd.Timestamp(f"{jahr}-{t}") for t in ("01-01", "01-02", "05-01", "08-01", "12-25", "12-26")]
@@ -27,7 +34,11 @@ def feiertage(jahr):
 
 
 def schulfreie_tage():
-    """Ferien und schulfreie Tage der Volksschule Stadt Zürich (end_date gehört nicht mehr dazu)."""
+    """Liest die schulfreien Tage der Volksschule Stadt Zürich aus der CSV.
+
+    Returns:
+        Menge der Tage als Zeichenketten; das jeweilige end_date ist ausgeschlossen.
+    """
     f = pd.read_csv(DATA / "schulferien.csv")
     f = f[f.summary.str.startswith("Schulen Stadt Zürich")
           & ~f.summary.str.contains("Schultag|Schuljahresbeginn|Schulschluss")]
@@ -36,6 +47,15 @@ def schulfreie_tage():
 
 
 def lade_daten():
+    """Liest und bereitet die Daten für Explorer und Fokusfrage auf.
+
+    Die Funktion entfernt Zeilen mit höchstens null Passanten oder fehlendem collection_type,
+    rechnet Zeitstempel in Zürcher Zeit um und ergänzt Wetter, Tagestyp und Zonen.
+    Für die Fokusfrage markiert sie zusätzlich geeignete Zeilen in der Spalte fokus.
+
+    Returns:
+        Pandas-DataFrame mit den aufbereiteten Stundenmessungen.
+    """
     roh = pd.read_csv(DATA / "Gesamtdatensatz.csv")
     roh = roh[(roh.pedestrians_count > 0) & roh.collection_type.notna()]  # Ausfälle weg
 
