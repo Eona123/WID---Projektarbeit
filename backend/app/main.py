@@ -105,3 +105,11 @@ def tagessummen(datum: date):
     )["total"].sum(min_count=1)
 
     return antwort(ergebnis)
+
+@app.get("/api/explorer/kalenderspanne")
+def messtage():
+    """Liefert alle Tage, an denen Messdaten vorhanden sind."""
+
+    tage = df["datum"].dropna().unique().tolist()
+
+    return sorted(tage)

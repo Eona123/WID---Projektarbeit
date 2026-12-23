@@ -1,4 +1,3 @@
-import dayjs from "dayjs";
 import { VegaChart } from "./VegaChart.jsx";
 
 // Zeigt die Passantenzahlen pro Stunde für einen Standort und Tag.

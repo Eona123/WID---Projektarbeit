@@ -9,7 +9,7 @@ import { messgebietStil } from "../utils/kartenStil.js";
 const ausschnitt = geoJSON(messflaechen).getBounds(); // Berechnet die kleinste Kartenbegrenzung, die alle vier Messgebiete umfasst.
 
 // Infoabfrage fuer die Explorer Map // 
-function zeigeInfo(feature, layer, datum, tagessummen, setStandortID, fehler) {
+function zeigeInfo(feature, layer, tagessummen, setStandortID, fehler) {
     const locationID = feature.properties.hystreet_location_id;
 
     // Gewählten Standort im Explorer speichern
