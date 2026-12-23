@@ -67,7 +67,9 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                     // rechts vom = 	Bestehende Variable aus dem Explorer 
                     datum={datum}                            // Variabeln die Explorer Karte entgegennehmen möchte//
                     sortierteMessdaten={sortierteMessdaten} 
-                    setStandortID={setStandortID} />{/*// Variabeln die Explorer Karte entgegennehmen möchte*/}
+                    setStandortID={setStandortID}
+                    tagessummen={tagessummen.daten}
+                    fehler={tagessummen.fehler} />{/*// Variabeln die Explorer Karte entgegennehmen möchte*/}
                     <ExplorerKalender
                     datum={datum}
                     startDatum={startDatum}
@@ -76,7 +78,6 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                     sortierteMessdaten={sortierteMessdaten}  // Variabeln die Explorer Kalender entgegennehmen möchte//
                     easterEggAktiv={easterEggAktiv}          // Variabeln die Explorer Kalender entgegennehmen möchte//
                     setEasterEggAktiv={setEasterEggAktiv}    // Variabeln die Explorer Kalender entgegennehmen möchte//
-                    tagessummen={tagessummen.daten}
                     />{/*// Variabeln die Explorer Kalender entgegennehmen möchte*/}
                 </div>{/* Schliesst die gemeinsame Zeile von Karte und Kalender. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
