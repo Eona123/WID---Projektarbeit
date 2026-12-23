@@ -2,23 +2,27 @@ import dayjs from "dayjs";
 import { VegaChart } from "./VegaChart.jsx";
 
 // Zeigt die Passantenzahlen pro Stunde für einen Standort und Tag.
-export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID, tagesdaten} ) {
-    // Sucht alle Messungen, die zum gewählten Standort und Tag gehören.
-    const tagesMessungen = sortierteMessdaten.filter(
-        (messung) =>
-            messung.location_id === standortID &&
-            dayjs(messung.timestamp).isSame(datum, "day")
-    );
-    console.log("Backend-Antwort im Histogramm:", tagesdaten);
-    console.log("Stundenmessungen:", tagesdaten.daten);
-    // Bereitet die gefundenen Messungen für die Grafik auf.
-    const grafikDaten = tagesMessungen.map((messung) => ({
-        stunde: dayjs(messung.timestamp).hour(),
-        passanten: messung.pedestrians_count,
-        erwachsene: messung.adult_pedestrians_count,
-        kinder: messung.child_pedestrians_count,
-        wetter: messung.weather_condition
-    }));
+export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID, tagesdaten, fehler} ) {
+    // Backend hat schon gefiltert nach dem ausgewählten Datum und dem Standort 
+    // Fehler anzeigen, falls das Backend nicht erreichbar ist.
+    if (fehler) {
+        return <p>Die Messdaten konnten nicht geladen werden: {fehler}</p>;
+    }
+
+    // Während der Anfrage ist tagesdaten noch nicht vorhanden.
+    if (tagesdaten == null) {
+        return <p>Lade Messdaten …</p>;
+    }
+    // Das Backend hat bereits nach Standort und Datum gefiltert.
+    const tagesMessungen = tagesdaten;
+
+// Bereitet die gefundenen Messungen für die Grafik auf.
+const grafikDaten = tagesMessungen.map((messung) => ({
+    stunde: messung.stunde,
+    passanten: messung.passantenStunde,
+    erwachsene: messung.erwachsene,
+    kinder: messung.kinder,
+}));
 
     // Definiert, wie Vega-Lite die Daten darstellen soll.
     const histogramm = {
@@ -98,14 +102,12 @@ export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID, tage
     };
 
     function summeErwachsene() {
-        return tagesMessungen.reduce((summe, messung) => summe + messung.adult_pedestrians_count, 0);
+        return tagesMessungen.reduce((summe, messung) => summe + messung.erwachsene, 0);
     }
-
+console.log("Daten für die Grafik:", grafikDaten);
     function summeKinder() {
-        return tagesMessungen.reduce((summe, messung) => summe + messung.child_pedestrians_count, 0);
+        return tagesMessungen.reduce((summe, messung) => summe + messung.kinder, 0);
     }
-    console.log("Summe Erwachsene:", summeErwachsene());
-    console.log("Summe Kinder:", summeKinder());
 
     return (
         <div className="explorer-histogrammrahmen">

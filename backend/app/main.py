@@ -86,7 +86,7 @@ def tages_abfrage(location_id: int, datum: date):
         ]
     "Filtert nach den Spalten der vorgefilterten Objekte"
     ergebnis = auswahl[
-            ["stunde", "total", "erwachsene", "kinder"]
+            ["stunde", "passantenStunde", "erwachsene", "kinder"]
         ]
 
     return antwort(ergebnis)

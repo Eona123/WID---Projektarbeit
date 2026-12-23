@@ -83,6 +83,7 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                 sortierteMessdaten={sortierteMessdaten}
                 standortID={standortID}
                 tagesdaten={tagesdaten.daten}
+                fehler={tagesdaten.fehler}
                 />
             </section>{/* Beendet den Diagrammabschnitt. */}
         </main> // Schliesst den sichtbaren Inhalt der Explorer-Seite.
