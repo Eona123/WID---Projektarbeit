@@ -25,7 +25,7 @@ function zeigeInfo(feature, layer, tagessummen, setStandortID, fehler) {
         }
 
         if (tagessummen == null) {
-            layer.bindTooltip("Tagessummen werden geladen …");
+            layer.bindTooltip("Lade Daten …");
             layer.openTooltip();
             return;
         }

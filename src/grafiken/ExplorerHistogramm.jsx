@@ -1,4 +1,5 @@
 import { VegaChart } from "./VegaChart.jsx";
+import { Typography } from "@mui/material";
 
 // Zeigt die Passantenzahlen pro Stunde für einen Standort und Tag.
 export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID, tagesdaten, fehler} ) {
@@ -10,7 +11,7 @@ export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID, tage
 
     // Während der Anfrage ist tagesdaten noch nicht vorhanden.
     if (tagesdaten == null) {
-        return <p>Lade Messdaten …</p>;
+        return <Typography>Lade Daten …</Typography>;
     }
     // Das Backend hat bereits nach Standort und Datum gefiltert.
     const tagesMessungen = tagesdaten;

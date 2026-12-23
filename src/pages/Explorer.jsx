@@ -2,6 +2,7 @@ import "leaflet/dist/leaflet.css";
 import "./Explorer.css";
 import dayjs from "dayjs";
 import { useState } from "react";
+import { Typography } from "@mui/material";
 import { ExplorerKarte, ExplorerLegende } from "../grafiken/ExplorerKarte.jsx";
 import { ExplorerKalender } from "../components/ExplorerKalender.jsx";
 import { ExplorerHistogramm } from "../grafiken/ExplorerHistogramm.jsx";
@@ -17,7 +18,7 @@ export function Explorer() {
     }
 
     if (kalenderspanne.daten == null) {
-        return <p>Lade Kalenderdaten …</p>;
+        return <Typography>Lade Daten …</Typography>;
     }
 
     if (kalenderspanne.daten.length === 0) {
