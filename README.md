@@ -95,6 +95,14 @@ npm run lint
 - Die aktuelle Aufbereitung entfernt Messzeilen mit `pedestrians_count <= 0` oder fehlendem `collection_type`. Fehlende Messungen und herausgefilterte Nullwerte erscheinen deshalb nicht als Stundenmessungen im Explorer.
 - Für die Fokusfrage werden zusätzlich geeignete Messungen markiert; unter anderem werden dokumentierte Messlücken und auffällige Tage berücksichtigt.
 
+## Datenquellen und Nutzungsbedingungen
+
+- **Passantenfrequenzen, Wetter und Messgebiete:** [Stadt Zürich, Open Data: Passantenfrequenzen an der Bahnhofstrasse – Stundenwerte](https://data.stadt-zuerich.ch/dataset/hystreet_fussgaengerfrequenzen). Datenowner: Stadtentwicklung, Präsidialdepartement; Datenlieferant: hystreet.com GmbH. Der Katalog nennt als Lizenz [Creative Commons Attribution (CC BY)](https://opendefinition.org/licenses/cc-by/); eine konkrete Lizenzversion wird im Katalogeintrag nicht genannt. Die Quelle umfasst auch `hystreet_locations.json`. Die im Projekt verwendete `Gesamtdatensatz.csv` wurde als Projektdatenbestand bereitgestellt und enthält einen historischen Ausschnitt; der genaue Exportstand ist nicht dokumentiert.
+- **Schulferien:** [Stadt Zürich, Open Data: Ferien und schulfreie Tage der Volksschule](https://data.stadt-zuerich.ch/dataset/ssd_schulferien). Datenowner und Datenlieferant: Schulamt, Schul- und Sportdepartement. Der Katalog nennt [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/). Die lokale `schulferien.csv` entspricht dem Aufbau dieser Quelle; der genaue Stand der lokalen Datei ist nicht dokumentiert.
+- **Kartenhintergrund:** © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright); die OpenStreetMap-Daten stehen unter der Open Database License (ODbL).
+
+Die Quelldaten werden im Backend für die Anwendung gefiltert und aufbereitet. Angaben zu den Originalquellen und deren Nutzungsbedingungen stehen in den verlinkten Katalogeinträgen.
+
 ## API-Endpunkte
 
 Alle Endpunkte beginnen mit `http://127.0.0.1:8000/api`:
