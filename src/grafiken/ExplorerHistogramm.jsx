@@ -14,8 +14,9 @@ export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID} ) {
     const grafikDaten = tagesMessungen.map((messung) => ({
         stunde: dayjs(messung.timestamp).hour(),
         passanten: messung.pedestrians_count,
-        erwachsene: messung.adults_count,
-        kinder: messung.children_count
+        erwachsene: messung.adult_pedestrians_count,
+        kinder: messung.child_pedestrians_count,
+        wetter: messung.weather_condition
     }));
 
     // Definiert, wie Vega-Lite die Daten darstellen soll.
@@ -50,6 +51,10 @@ export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID} ) {
                 type: "ordinal",
                 title: "Uhrzeit",
                 sort: "ascending",
+
+                scale: {
+                    domain: Array.from({ length: 24 }, (_, stunde) => stunde), // Stellt sicher, dass alle Stunden von 0 bis 23 angezeigt werden.
+                },
             },
 
             // Y-Achse: Anzahl Passanten in dieser Stunde
@@ -57,6 +62,7 @@ export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID} ) {
                 field: "passanten",
                 type: "quantitative",
                 title: "Personen pro Stunde",
+                
             },
 
             // Zusatzinformationen beim Darüberfahren
@@ -81,17 +87,42 @@ export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID} ) {
                     type: "quantitative",
                     title: "Kinder",
                 },
+                {
+                    field: "wetter",
+                    type: "nominal",
+                    title: "Wetter",
+                },
             ],
         },
     };
 
+    function summeErwachsene() {
+        return tagesMessungen.reduce((summe, messung) => summe + messung.adult_pedestrians_count, 0);
+    }
+
+    function summeKinder() {
+        return tagesMessungen.reduce((summe, messung) => summe + messung.child_pedestrians_count, 0);
+    }
+    console.log("Summe Erwachsene:", summeErwachsene());
+    console.log("Summe Kinder:", summeKinder());
+
     return (
         <div className="explorer-histogrammrahmen">
+            <div className="explorer-diagrammkopf">{/* Platziert Titel und Hinweis auf Beispielwerte nebeneinander. */}
+                <h3 id="explorer-histogramm-titel">Personenverteilung am gewählten Standort</h3>{/* Benennt die Auswertung unter der Karte. */}
+            </div>{/* Schliesst den Kopf des Diagramms. */}
             {tagesMessungen.length === 0 ? (
                 <p>Für diesen Standort und Tag sind keine Messdaten vorhanden.</p>
             ) : (
                 <VegaChart spec={histogramm} />
+                
             )}
+            <dl className="explorer-alter">{/* Reserviert Platz für die Altersanteile einer späteren Auswahl. */}
+                <dt>Erwachsene </dt>{/* Beschriftet den Anteil der Erwachsenen. */}
+                <dd>{summeErwachsene()}</dd>{/* Zeigt die Summe der Erwachsenen an. */}
+                <dt>Kinder</dt>{/* Beschriftet den Anteil der Kinder. */}
+                <dd>{summeKinder()}</dd>{/* Zeigt die Summe der Kinder an. */}
+            </dl>{/* Beendet die Anzeige der Altersanteile. */}
         </div>
     );
 }

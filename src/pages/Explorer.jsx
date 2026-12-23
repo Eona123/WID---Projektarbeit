@@ -23,7 +23,6 @@ const testMessungen = sortierteMessdaten.filter((messung) =>
     dayjs(messung.timestamp).isSame(dayjs("2025-07-16"), "day")
 );
 
-console.log("Messungen am 16. Juli:", testMessungen);
 // Definition der Start- und Enddaten für die Kalenderkomponente
 const startDatum = dayjs(sortierteMessdaten[0].timestamp);
 const aeltestesDatum = dayjs(sortierteMessdaten.at(-1).timestamp);
@@ -67,21 +66,12 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
             </section>{/* Beendet den Kartenabschnitt. */}
 
             <section className="explorer-panel" aria-labelledby="explorer-histogramm-titel">{/* Gruppiert Histogramm und Altersanteile. */}
-                <div className="explorer-diagrammkopf">{/* Platziert Titel und Hinweis auf Beispielwerte nebeneinander. */}
-                    <h3 id="explorer-histogramm-titel">Personenverteilung am Standort</h3>{/* Benennt die Auswertung unter der Karte. */}
-                    <span>Beispielwerte</span>{/* Kennzeichnet die frei gewählten Histogrammdaten. */}
-                </div>{/* Schliesst den Kopf des Diagramms. */}
+
                 <ExplorerHistogramm 
                 datum={datum}
                 sortierteMessdaten={sortierteMessdaten}
                 standortID={standortID}
                 />
-                <dl className="explorer-alter">{/* Reserviert Platz für die Altersanteile einer späteren Auswahl. */}
-                    <dt>Erwachsene</dt>{/* Beschriftet den Anteil der Erwachsenen. */}
-                    <dd>–</dd>{/* Zeigt bis zur Umsetzung der Auswertung einen Platzhalter. */}
-                    <dt>Kinder</dt>{/* Beschriftet den Anteil der Kinder. */}
-                    <dd>–</dd>{/* Zeigt bis zur Umsetzung der Auswertung einen Platzhalter. */}
-                </dl>{/* Beendet die Anzeige der Altersanteile. */}
             </section>{/* Beendet den Diagrammabschnitt. */}
         </main> // Schliesst den sichtbaren Inhalt der Explorer-Seite.
     ); // Gibt den gesamten Aufbau als JSX zurück.
