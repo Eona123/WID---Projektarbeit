@@ -9,58 +9,72 @@ import { messgebietStil } from "../utils/kartenStil.js";
 const ausschnitt = geoJSON(messflaechen).getBounds(); // Berechnet die kleinste Kartenbegrenzung, die alle vier Messgebiete umfasst.
 
 // Infoabfrage fuer die Explorer Map // 
-function zeigeInfo(feature, layer, datum, sortierteMessdaten, setStandortID, anzahlPassanten) {
-    // Klick wird einmal pro Messfläche registriert.
+function zeigeInfo(feature, layer, datum, tagessummen, setStandortID, fehler) {
+    const locationID = feature.properties.hystreet_location_id;
+
+    // Gewählten Standort im Explorer speichern
     layer.on("click", () => {
-        setStandortID(feature.properties.hystreet_location_id);
+        setStandortID(locationID);
     });
 
+    // Beim Darüberfahren die passende Tagessumme anzeigen
     layer.on("mouseover", () => {
-
-        const tagesMessungen = sortierteMessdaten.filter(
-            (messung) =>
-                messung.location_id ===
-                feature.properties.hystreet_location_id
-                &&
-                dayjs(messung.timestamp).isSame(datum, "day")
-        );
-
-        if (tagesMessungen.length === 0) {
-            layer.bindTooltip("Keine Messdaten vorhanden");
+        if (fehler) {
+            layer.bindTooltip("Tagessummen konnten nicht geladen werden.");
             layer.openTooltip();
             return;
         }
 
-        const anzahlPassanten = tagesMessungen.reduce(
-            (summe, messung) => summe + messung.pedestrians_count,
-            0
+        if (tagessummen == null) {
+            layer.bindTooltip("Tagessummen werden geladen …");
+            layer.openTooltip();
+            return;
+        }
+
+        // In der Backend-Liste den Eintrag für diese Messfläche suchen
+        const standort = tagessummen.find(
+            (eintrag) => eintrag.location_id === locationID
         );
 
-        layer.bindTooltip(`
-            <b>Name:</b> ${tagesMessungen[0].location_name} <br>
-            <b>Anzahl Passanten:</b> ${anzahlPassanten} <br>
-            <b>Datum:</b> ${tagesMessungen[0].day}.${tagesMessungen[0].month}.${tagesMessungen[0].year}
-        `);
+        if (!standort) {
+            layer.bindTooltip("Keine Messdaten für diesen Tag vorhanden.");
+            layer.openTooltip();
+            return;
+        }
 
+        // Tooltip als Text aufbauen
+        const tooltip = document.createElement("div");
+        tooltip.style.whiteSpace = "pre-line";
+        tooltip.textContent =
+            `Name: ${standort.standort}\n` +
+            `Anzahl Passanten: ${standort.total}\n` +
+            `Datum: ${datum.format("DD.MM.YYYY")}`;
+
+        layer.bindTooltip(tooltip);
         layer.openTooltip();
-
-
     });
 }
 
+export function ExplorerKarte({ datum, sortierteMessdaten, setStandortID, tagessummen, fehler }) {
+    
+    const datenstatus = fehler
+    ? "fehler"
+    : tagessummen == null
+      ? "laden"
+      : "bereit";
+    console.log("Tagessummen-Antwort:", tagessummen);
 
-export function ExplorerKarte({ datum, sortierteMessdaten, setStandortID }) {
     return (
         <div className="explorer-kartenrahmen">{/* Begrenzt die Karte und positioniert den Nordpfeil. */}
                 
                     <MapContainer className="explorer-karte" center={ausschnitt.getCenter()} zoom={15} zoomControl={false}>{/* Zeigt alle Messgebiete und überlässt die Position des Zooms dem ZoomControl. */}
                         <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='Hinergrund: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />{/* Lädt die Hintergrundkarte im Browser und nennt ihre Quelle. */}
                         <GeoJSON
-                            key={datum.format("YYYY-MM-DD")}
+                            key={`${datum.format("YYYY-MM-DD")}-${datenstatus}`}
                             data={messflaechen}
                             style={messgebietStil}
                             onEachFeature={(feature, layer) =>
-                                zeigeInfo(feature, layer, datum, sortierteMessdaten, setStandortID)
+                                zeigeInfo(feature, layer, datum, tagessummen, setStandortID, fehler)
                             }
                         />{/* Zeichnet die vier Umrisse aus dem GeoJSON. */}
                         <ZoomControl position="bottomleft" />{/* Platziert die Plus- und Minustasten unten rechts. */}                       

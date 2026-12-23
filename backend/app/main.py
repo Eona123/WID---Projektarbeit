@@ -90,4 +90,18 @@ def tages_abfrage(location_id: int, datum: date):
         ]
 
     return antwort(ergebnis)
-    
+
+@app.get("/api/explorer/tagessummen")
+def tagessummen(datum: date):
+    """Liefert die Passantensumme pro Standort für einen Tag."""
+
+    # Messungen für das ausgewählte Datum auswählen
+    auswahl = df[df["datum"] == str(datum)]
+
+    # Messungen nach Standort gruppieren und Passanten zusammenzählen
+    ergebnis = auswahl.groupby(
+        ["location_id", "standort"],
+        as_index=False
+    )["total"].sum(min_count=1)
+
+    return antwort(ergebnis)

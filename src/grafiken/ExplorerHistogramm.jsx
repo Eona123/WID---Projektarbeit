@@ -122,9 +122,9 @@ console.log("Daten für die Grafik:", grafikDaten);
                 
             )}
             <dl className="explorer-alter">{/* Reserviert Platz für die Altersanteile einer späteren Auswahl. */}
-                <dt>Erwachsene </dt>{/* Beschriftet den Anteil der Erwachsenen. */}
+                <dt>Tagestotal an Erwachsenen </dt>{/* Beschriftet den Anteil der Erwachsenen. */}
                 <dd>{summeErwachsene()}</dd>{/* Zeigt die Summe der Erwachsenen an. */}
-                <dt>Kinder</dt>{/* Beschriftet den Anteil der Kinder. */}
+                <dt>Tagestotal an Kindern</dt>{/* Beschriftet den Anteil der Kinder. */}
                 <dd>{summeKinder()}</dd>{/* Zeigt die Summe der Kinder an. */}
             </dl>{/* Beendet die Anzeige der Altersanteile. */}
         </div>

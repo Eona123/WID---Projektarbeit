@@ -40,12 +40,19 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
     const [easterEggAktiv, setEasterEggAktiv] = useState(false);
     const [standortID, setStandortID] = useState(startID);
 
-    // -------------- Backend Consts definieren ------------- //
+
+    // ------ Backend Consts definieren (Datenabholen)----- //
     const tagesdaten = useApi("/explorer/tagesdaten", {
         location_id: standortID,
         datum: datum.format("YYYY-MM-DD"),
     });
     console.log("Antwort vom Backend:", tagesdaten);
+
+    const tagessummen = useApi("/explorer/tagessummen", {
+    datum: datum.format("YYYY-MM-DD"),
+    });
+    console.log("Tagessummen:", tagessummen.daten);
+
 
     // ---------------------- HTML-Teil --------------------- //
     return ( // Beginnt mit dem Aufbau der sichtbaren Seite.
@@ -69,6 +76,7 @@ export function Explorer() { // Stellt die Explorer-Seite für die Navigation de
                     sortierteMessdaten={sortierteMessdaten}  // Variabeln die Explorer Kalender entgegennehmen möchte//
                     easterEggAktiv={easterEggAktiv}          // Variabeln die Explorer Kalender entgegennehmen möchte//
                     setEasterEggAktiv={setEasterEggAktiv}    // Variabeln die Explorer Kalender entgegennehmen möchte//
+                    tagessummen={tagessummen.daten}
                     />{/*// Variabeln die Explorer Kalender entgegennehmen möchte*/}
                 </div>{/* Schliesst die gemeinsame Zeile von Karte und Kalender. */}
                 <div className="explorer-kartenfuss">{/* Stellt Legende und Datenquelle neben die Karte. */}
