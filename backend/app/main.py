@@ -10,7 +10,7 @@ import pandas as pd
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
-import datetime as date
+from datetime import date
 
 from .data_loader import lade_daten
 
@@ -79,10 +79,12 @@ def tagesgang_vergleich(groupby: Literal["Standort", "Zone", "Wetter", "Tagestyp
 @app.get("/api/explorer/tagesdaten")
 def tages_abfrage(location_id: int, datum: date):
     "Wandelt ausgewählte DataFrame in eine JSON-Antwort um"
+    "Filtert das DataFrame nach der auswahl die auf dem Kalender und der Karte gemacht wurde"
     auswahl = df[
         ( df["location_id"] == location_id)
         & (df ["datum"] == str(datum))
         ]
+    "Filtert nach den Spalten der vorgefilterten Objekte"
     ergebnis = auswahl[
             ["stunde", "total", "erwachsene", "kinder"]
         ]

@@ -2,14 +2,15 @@ import dayjs from "dayjs";
 import { VegaChart } from "./VegaChart.jsx";
 
 // Zeigt die Passantenzahlen pro Stunde für einen Standort und Tag.
-export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID} ) {
+export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID, tagesdaten} ) {
     // Sucht alle Messungen, die zum gewählten Standort und Tag gehören.
     const tagesMessungen = sortierteMessdaten.filter(
         (messung) =>
             messung.location_id === standortID &&
             dayjs(messung.timestamp).isSame(datum, "day")
     );
-
+    console.log("Backend-Antwort im Histogramm:", tagesdaten);
+    console.log("Stundenmessungen:", tagesdaten.daten);
     // Bereitet die gefundenen Messungen für die Grafik auf.
     const grafikDaten = tagesMessungen.map((messung) => ({
         stunde: dayjs(messung.timestamp).hour(),
