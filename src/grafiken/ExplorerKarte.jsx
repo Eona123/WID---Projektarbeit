@@ -10,6 +10,10 @@ const ausschnitt = geoJSON(messflaechen).getBounds(); // Berechnet die kleinste 
 
 // Infoabfrage fuer die Explorer Map // 
 function zeigeInfo(feature, layer, datum, sortierteMessdaten, setStandortID, anzahlPassanten) {
+    // Klick wird einmal pro Messfläche registriert.
+    layer.on("click", () => {
+        setStandortID(feature.properties.hystreet_location_id);
+    });
 
     layer.on("mouseover", () => {
 
@@ -40,10 +44,7 @@ function zeigeInfo(feature, layer, datum, sortierteMessdaten, setStandortID, anz
 
         layer.openTooltip();
 
-    layer.on("click", () => {
-        setStandortID(feature.properties.hystreet_location_id);
-        console.log("StandortID gesetzt auf:", feature.properties.hystreet_location_id);   
-    });
+
     });
 }
 

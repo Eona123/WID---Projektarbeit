@@ -19,9 +19,10 @@ export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID, tage
 // Bereitet die gefundenen Messungen für die Grafik auf.
 const grafikDaten = tagesMessungen.map((messung) => ({
     stunde: messung.stunde,
-    passanten: messung.passantenStunde,
+    total: messung.total,
     erwachsene: messung.erwachsene,
     kinder: messung.kinder,
+    wetter: messung.wetter,
 }));
 
     // Definiert, wie Vega-Lite die Daten darstellen soll.
@@ -64,7 +65,7 @@ const grafikDaten = tagesMessungen.map((messung) => ({
 
             // Y-Achse: Anzahl Passanten in dieser Stunde
             y: {
-                field: "passanten",
+                field: "total",
                 type: "quantitative",
                 title: "Personen pro Stunde",
                 
@@ -78,7 +79,7 @@ const grafikDaten = tagesMessungen.map((messung) => ({
                     title: "Stunde",
                 },
                 {
-                    field: "passanten",
+                    field: "total",
                     type: "quantitative",
                     title: "Passanten",
                 },

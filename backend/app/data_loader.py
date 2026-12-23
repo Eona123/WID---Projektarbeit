@@ -48,7 +48,7 @@ def lade_daten():
         "stunde": lokal.dt.hour,
         "monat": lokal.dt.month,
         "wetter": roh.weather_condition.map(WETTER).fillna("andere (Nebel, Wind)"),
-        "passantenStunde": roh.pedestrians_count,
+        "total": roh.pedestrians_count,
         "erwachsene": roh.adult_pedestrians_count,
         "kinder": roh.child_pedestrians_count,
     })
