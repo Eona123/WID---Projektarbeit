@@ -64,22 +64,11 @@ def zonen_tagesgang(daytype: Tagestyp = "Samstag"):
     return antwort(t.reset_index().rename(columns={"stunde": "h", "Sonne": "sonne", "Regen": "regen"}))
 
 
-@app.get("/api/daily-profile")
-def tagesgang_vergleich(groupby: Literal["Standort", "Zone", "Wetter", "Tagestyp"] = "Standort"):
-    """Mittlerer Tagesgang (Stunde 0-23) je Serie; bei 'Zone' nur Bahnhofstrasse (Lintheschergasse hat keine Zonen)."""
-    if groupby == "Zone":
-        lang = df[df.alle.notna()].melt(id_vars="stunde", value_vars=["west", "mitte", "ost"], var_name="serie")
-    else:
-        spalte = {"Standort": "standort", "Wetter": "wetter", "Tagestyp": "tag"}[groupby]
-        lang = pd.DataFrame({"stunde": df.stunde, "serie": df[spalte], "value": df.total})
-    t = lang.groupby(["serie", "stunde"]).value.agg(passanten="mean", n="count").round().reset_index()
-    return antwort(t.rename(columns={"stunde": "h"}))
-
-
 @app.get("/api/explorer/tagesdaten")
 def tages_abfrage(location_id: int, datum: date):
     """Liefert die Stundenmessungen für einen Standort und einen Tag."""
-    # Nach dem im Explorer gewählten Standort und Datum filtern
+    # Nach dem im Explorer gewählten Standort und Datum filtern.
+    # FastAPI wandelt das Datum in ein date-Objekt um; die DataFrame-Spalte enthält Text.
     auswahl = df[
         ( df["location_id"] == location_id)
         & (df ["datum"] == str(datum))
@@ -110,6 +99,8 @@ def tagessummen(datum: date):
 def messtage():
     """Liefert alle Tage, an denen Messdaten vorhanden sind."""
 
+    # Leere Werte entfernen und jeden vorhandenen Tag nur einmal zurückgeben.
     tage = df["datum"].dropna().unique().tolist()
 
+    # Aufsteigend sortieren: Der Explorer verwendet den ersten und letzten Tag als Grenzen.
     return sorted(tage)

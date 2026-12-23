@@ -11,6 +11,7 @@ import { useApi } from "../api.js";
 
 // Zuerst die im Backend verfügbaren Tage laden.
 export function Explorer() {
+    // Der Hook liefert daten und fehler; die Anfrage läuft beim Laden der Seite.
     const kalenderspanne = useApi("/explorer/kalenderspanne");
 
     if (kalenderspanne.fehler) {
@@ -30,25 +31,28 @@ export function Explorer() {
 
 // Der Explorer startet erst, wenn die Datumsgrenzen vorhanden sind.
 function ExplorerInhalt({ tage }) {
+    // Das Backend liefert die Tage aufsteigend sortiert: letzter = neuester Tag.
     const startDatum = dayjs(tage.at(-1));
     const aeltestesDatum = dayjs(tage[0]);
     const startID = 329; // Bahnhofstrasse (Mitte)
 
+    // Diese Auswahl gehört dem Explorer und wird an seine Komponenten weitergegeben.
     const [datum, setDatum] = useState(startDatum);
     const [easterEggAktiv, setEasterEggAktiv] = useState(false);
     const [standortID, setStandortID] = useState(startID);
 
-    // Stundenwerte für das Histogramm
+    // Stundenwerte für das Histogramm: Die Standort-ID und das Datum filtern die Backend-Anfrage.
     const tagesdaten = useApi("/explorer/tagesdaten", {
         location_id: standortID,
         datum: datum.format("YYYY-MM-DD"),
     });
 
-    // Tagessummen aller Standorte für die Karte
+    // Tagessummen aller Standorte für die Karte: Hier genügt das Datum.
     const tagessummen = useApi("/explorer/tagessummen", {
         datum: datum.format("YYYY-MM-DD"),
     });
 
+    // Karte und Kalender können die Auswahl über die weitergegebenen Setter ändern.
     return (
         <main className="main explorer-layout">
             <h2>Daten Explorer</h2>

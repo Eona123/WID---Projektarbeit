@@ -16,14 +16,14 @@ export function ExplorerHistogramm({ tagesdaten, fehler }) {
     // Das Backend hat bereits nach Standort und Datum gefiltert.
     const tagesMessungen = tagesdaten;
 
-// Bereitet die gefundenen Messungen für die Grafik auf.
-const grafikDaten = tagesMessungen.map((messung) => ({
-    stunde: messung.stunde,
-    total: messung.total,
-    erwachsene: messung.erwachsene,
-    kinder: messung.kinder,
-    wetter: messung.wetter,
-}));
+    // Bereitet jede Stundenmessung für die Felder in der Vega-Grafik auf.
+    const grafikDaten = tagesMessungen.map((messung) => ({
+        stunde: messung.stunde,
+        total: messung.total,
+        erwachsene: messung.erwachsene,
+        kinder: messung.kinder,
+        wetter: messung.wetter,
+    }));
 
     // Definiert, wie Vega-Lite die Daten darstellen soll.
     const histogramm = {
@@ -102,6 +102,7 @@ const grafikDaten = tagesMessungen.map((messung) => ({
         },
     };
 
+    // Die Stundenwerte für die Tagestotale zusammenzählen; reduce startet jeweils bei 0.
     function summeErwachsene() {
         return tagesMessungen.reduce((summe, messung) => summe + messung.erwachsene, 0);
     }
@@ -111,7 +112,7 @@ const grafikDaten = tagesMessungen.map((messung) => ({
 
     return (
         <div className="explorer-histogrammrahmen">
-            <div className="explorer-diagrammkopf">{/* Platziert Titel und Hinweis auf Beispielwerte nebeneinander. */}
+            <div className="explorer-diagrammkopf">{/* Enthält den Titel des Diagramms. */}
                 <h3 id="explorer-histogramm-titel">Personenverteilung am gewählten Standort</h3>{/* Benennt die Auswertung unter der Karte. */}
             </div>{/* Schliesst den Kopf des Diagramms. */}
             {tagesMessungen.length === 0 ? (
@@ -120,10 +121,10 @@ const grafikDaten = tagesMessungen.map((messung) => ({
                 <VegaChart spec={histogramm} />
                 
             )}
-            <dl className="explorer-alter">{/* Reserviert Platz für die Altersanteile einer späteren Auswahl. */}
-                <dt>Tagestotal an Erwachsenen </dt>{/* Beschriftet den Anteil der Erwachsenen. */}
+            <dl className="explorer-alter">{/* Zeigt die Tagestotale nach Altersgruppe. */}
+                <dt>Tagestotal an Erwachsenen </dt>{/* Beschriftet das Total der Erwachsenen. */}
                 <dd>{summeErwachsene()}</dd>{/* Zeigt die Summe der Erwachsenen an. */}
-                <dt>Tagestotal an Kindern</dt>{/* Beschriftet den Anteil der Kinder. */}
+                <dt>Tagestotal an Kindern</dt>{/* Beschriftet das Total der Kinder. */}
                 <dd>{summeKinder()}</dd>{/* Zeigt die Summe der Kinder an. */}
             </dl>{/* Beendet die Anzeige der Altersanteile. */}
         </div>

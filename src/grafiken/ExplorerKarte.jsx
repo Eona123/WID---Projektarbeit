@@ -9,6 +9,7 @@ const ausschnitt = geoJSON(messflaechen).getBounds(); // Berechnet die kleinste 
 
 // Infoabfrage fuer die Explorer Map // 
 function zeigeInfo(feature, layer, tagessummen, setStandortID, fehler) {
+    // Die ID aus der GeoJSON-Fläche verbindet diese mit dem Backend-Standort.
     const locationID = feature.properties.hystreet_location_id;
 
     // Gewählten Standort im Explorer speichern
@@ -52,6 +53,7 @@ function zeigeInfo(feature, layer, tagessummen, setStandortID, fehler) {
 
 export function ExplorerKarte({ datum, setStandortID, tagessummen, fehler }) {
     
+    // Ein neuer Status ändert den GeoJSON-Key und bindet die aktuellen Tooltip-Daten neu.
     const datenstatus = fehler
     ? "fehler"
     : tagessummen == null
@@ -71,8 +73,8 @@ export function ExplorerKarte({ datum, setStandortID, tagessummen, fehler }) {
                                 zeigeInfo(feature, layer, tagessummen, setStandortID, fehler)
                             }
                         />{/* Zeichnet die vier Umrisse aus dem GeoJSON. */}
-                        <ZoomControl position="bottomleft" />{/* Platziert die Plus- und Minustasten unten rechts. */}                       
-                        <ScaleControl position="bottomleft" imperial={false} />{/* Zeigt unten rechts den metrischen Massstab. */}
+                        <ZoomControl position="bottomleft" />{/* Platziert die Plus- und Minustasten unten links. */}                       
+                        <ScaleControl position="bottomleft" imperial={false} />{/* Zeigt unten links den metrischen Massstab. */}
                     </MapContainer>{/* Schliesst die Leaflet-Karte. */}
                     <img className="explorer-nord" src="src/assets/nordpfeil 1.svg" alt="Nordpfeil"/>{/* Kennzeichnet die Nordrichtung der Karte. */}
         </div>

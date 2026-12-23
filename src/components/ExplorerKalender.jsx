@@ -6,6 +6,7 @@ import { PickerDay } from "@mui/x-date-pickers/PickerDay";
 
 // Komponente für die Darstellung eines Tages mit Punkt//
 function TagMitPunkt(props) {
+    // MUI liefert Tag und Darstellung; die übrigen Props gehen an PickerDay weiter.
     const {
         day,
         outsideCurrentMonth,
@@ -15,6 +16,7 @@ function TagMitPunkt(props) {
     } = props;
 
     // Gibt es mindestens eine Messung an diesem Tag?
+    // Kalenderdatum und Backend-Tage werden als Zeichenketten im selben Format verglichen.
     const hatMessung = messdaten.includes(day.format("YYYY-MM-DD"));
 
     return (
@@ -42,6 +44,7 @@ function TagMitPunkt(props) {
 
 
 export function ExplorerKalender({ datum, setDatum, startDatum, aeltestesDatum, tage, easterEggAktiv, setEasterEggAktiv }) {
+    // Der Explorer besitzt das ausgewählte Datum; der Kalender zeigt und verändert es.
     return (
         <div className="explorer-kalenderrahmen">
             <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -49,9 +52,11 @@ export function ExplorerKalender({ datum, setDatum, startDatum, aeltestesDatum, 
                         value={datum}
                         maxDate={startDatum}
                         minDate={aeltestesDatum}
+                        // Für jeden Kalendertag unsere eigene Darstellung verwenden.
                         slots={{
                             day: TagMitPunkt,
                         }}
+                        // Diese Werte erhält TagMitPunkt zusätzlich zu den MUI-Props.
                         slotProps={{
                             day: {
                                 messdaten: tage,
@@ -59,6 +64,7 @@ export function ExplorerKalender({ datum, setDatum, startDatum, aeltestesDatum, 
                             },
                         }}
                         onChange={(neuesDatum) => {
+                            // Nur ein tatsächlich neuer Tag aktiviert das Easter Egg und aktualisiert die Auswahl.
                             if (neuesDatum && !neuesDatum.isSame(datum, "day")) {
                                 setEasterEggAktiv(true);
                                 setDatum(neuesDatum);
