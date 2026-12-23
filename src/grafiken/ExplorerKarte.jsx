@@ -42,15 +42,11 @@ function zeigeInfo(feature, layer, datum, tagessummen, setStandortID, fehler) {
             return;
         }
 
-        // Tooltip als Text aufbauen
-        const tooltip = document.createElement("div");
-        tooltip.style.whiteSpace = "pre-line";
-        tooltip.textContent =
-            `Name: ${standort.standort}\n` +
-            `Anzahl Passanten: ${standort.total}\n` +
-            `Datum: ${datum.format("DD.MM.YYYY")}`;
-
-        layer.bindTooltip(tooltip);
+        // Tooltip mit den Angaben zum Standort
+        layer.bindTooltip(`
+            <b>Name:</b> ${standort.standort}<br>
+            <b>Anzahl Passanten:</b> ${standort.total}
+        `);
         layer.openTooltip();
     });
 }
