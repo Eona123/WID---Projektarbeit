@@ -44,14 +44,14 @@ function zeigeInfo(feature, layer, datum, tagessummen, setStandortID, fehler) {
 
         // Tooltip mit den Angaben zum Standort
         layer.bindTooltip(`
-            <b>Name:</b> ${standort.standort}<br>
-            <b>Anzahl Passanten:</b> ${standort.total}
+            Name: <b>${standort.standort}</b><br>
+            Anzahl Passanten: <b>${standort.total}</b>
         `);
         layer.openTooltip();
     });
 }
 
-export function ExplorerKarte({ datum, sortierteMessdaten, setStandortID, tagessummen, fehler }) {
+export function ExplorerKarte({ datum, setStandortID, tagessummen, fehler }) {
     
     const datenstatus = fehler
     ? "fehler"
