@@ -78,13 +78,13 @@ def tagesgang_vergleich(groupby: Literal["Standort", "Zone", "Wetter", "Tagestyp
 
 @app.get("/api/explorer/tagesdaten")
 def tages_abfrage(location_id: int, datum: date):
-    "Wandelt ausgewählte DataFrame in eine JSON-Antwort um"
-    "Filtert das DataFrame nach der auswahl die auf dem Kalender und der Karte gemacht wurde"
+    """Liefert die Stundenmessungen für einen Standort und einen Tag."""
+    # Nach dem im Explorer gewählten Standort und Datum filtern
     auswahl = df[
         ( df["location_id"] == location_id)
         & (df ["datum"] == str(datum))
         ]
-    "Filtert nach den Spalten der vorgefilterten Objekte"
+    # Nur die benötigten Spalten an den Explorer zurückgeben
     ergebnis = auswahl[
             ["stunde", "total", "erwachsene", "kinder", "wetter"]
         ]

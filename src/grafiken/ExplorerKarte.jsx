@@ -57,7 +57,6 @@ export function ExplorerKarte({ datum, setStandortID, tagessummen, fehler }) {
     : tagessummen == null
       ? "laden"
       : "bereit";
-    console.log("Tagessummen-Antwort:", tagessummen);
 
     return (
         <div className="explorer-kartenrahmen">{/* Begrenzt die Karte und positioniert den Nordpfeil. */}

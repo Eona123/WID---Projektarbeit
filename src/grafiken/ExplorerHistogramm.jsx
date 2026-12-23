@@ -2,7 +2,7 @@ import { VegaChart } from "./VegaChart.jsx";
 import { Typography } from "@mui/material";
 
 // Zeigt die Passantenzahlen pro Stunde für einen Standort und Tag.
-export function ExplorerHistogramm( {datum, sortierteMessdaten, standortID, tagesdaten, fehler} ) {
+export function ExplorerHistogramm({ tagesdaten, fehler }) {
     // Backend hat schon gefiltert nach dem ausgewählten Datum und dem Standort 
     // Fehler anzeigen, falls das Backend nicht erreichbar ist.
     if (fehler) {
@@ -105,7 +105,6 @@ const grafikDaten = tagesMessungen.map((messung) => ({
     function summeErwachsene() {
         return tagesMessungen.reduce((summe, messung) => summe + messung.erwachsene, 0);
     }
-console.log("Daten für die Grafik:", grafikDaten);
     function summeKinder() {
         return tagesMessungen.reduce((summe, messung) => summe + messung.kinder, 0);
     }
