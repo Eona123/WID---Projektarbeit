@@ -8,6 +8,14 @@ import { messgebietStil } from "../utils/kartenStil.js";
 const ausschnitt = geoJSON(messflaechen).getBounds(); // Berechnet die kleinste Kartenbegrenzung, die alle vier Messgebiete umfasst.
 
 // Infoabfrage fuer die Explorer Map // 
+/**
+ * Verknüpft eine Messfläche mit Standortauswahl und Tagessummen-Tooltip.
+ * @param {object} feature GeoJSON-Messfläche mit Standort-ID.
+ * @param {object} layer Leaflet-Ebene der Messfläche.
+ * @param {Array|null} tagessummen Backend-Daten oder null während des Ladens.
+ * @param {Function} setStandortID Übernimmt die angeklickte Standort-ID.
+ * @param {string|undefined} fehler Fehlermeldung der Anfrage, falls vorhanden.
+ */
 function zeigeInfo(feature, layer, tagessummen, setStandortID, fehler) {
     // Die ID aus der GeoJSON-Fläche verbindet diese mit dem Backend-Standort.
     const locationID = feature.properties.hystreet_location_id;
@@ -51,6 +59,10 @@ function zeigeInfo(feature, layer, tagessummen, setStandortID, fehler) {
     });
 }
 
+/**
+ * Zeigt die Messgebiete; ein Klick wählt einen Standort für das Histogramm.
+ * @param {object} props Datum, Standort-Setter, Tagessummen und Anfragefehler.
+ */
 export function ExplorerKarte({ datum, setStandortID, tagessummen, fehler }) {
     
     // Ein neuer Status ändert den GeoJSON-Key und bindet die aktuellen Tooltip-Daten neu.
@@ -82,6 +94,10 @@ export function ExplorerKarte({ datum, setStandortID, tagessummen, fehler }) {
 }
 
 
+/**
+ * Zeigt das Legendensymbol mit denselben Farben wie die Messflächen.
+ * @param {object} props Enthält den Stil der Messgebiete.
+ */
 export function ExplorerLegende({ messgebietStil }) {
     return (
         <span className="explorer-legende">

@@ -10,6 +10,7 @@ import { messgebietStil } from "../utils/kartenStil.js";
 import { useApi } from "../api.js";
 
 // Zuerst die im Backend verfügbaren Tage laden.
+/** Lädt die verfügbaren Tage und zeigt danach den Explorer oder eine Meldung. */
 export function Explorer() {
     // Der Hook liefert daten und fehler; die Anfrage läuft beim Laden der Seite.
     const kalenderspanne = useApi("/explorer/kalenderspanne");
@@ -30,6 +31,11 @@ export function Explorer() {
 }
 
 // Der Explorer startet erst, wenn die Datumsgrenzen vorhanden sind.
+/**
+ * Verwaltet Datum und Standort und verbindet Karte, Kalender und Histogramm.
+ * @param {object} props Eigenschaften der Komponente.
+ * @param {string[]} props.tage Aufsteigend sortierte Messtage (JJJJ-MM-TT).
+ */
 function ExplorerInhalt({ tage }) {
     // Das Backend liefert die Tage aufsteigend sortiert: letzter = neuester Tag.
     const startDatum = dayjs(tage.at(-1));

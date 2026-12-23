@@ -5,6 +5,10 @@ import Badge from "@mui/material/Badge";
 import { PickerDay } from "@mui/x-date-pickers/PickerDay";
 
 // Komponente für die Darstellung eines Tages mit Punkt//
+/**
+ * Markiert einen Kalendertag mit Messungen mit einem Punkt oder dem Easter Egg.
+ * @param {object} props MUI-Tagesdaten sowie Messtage und Easter-Egg-Status.
+ */
 function TagMitPunkt(props) {
     // MUI liefert Tag und Darstellung; die übrigen Props gehen an PickerDay weiter.
     const {
@@ -43,6 +47,10 @@ function TagMitPunkt(props) {
 }
 
 
+/**
+ * Zeigt die Messtage und meldet eine neue Datumsauswahl an den Explorer.
+ * @param {object} props Datum, Datumsgrenzen, Messtage und zugehörige Setter.
+ */
 export function ExplorerKalender({ datum, setDatum, startDatum, aeltestesDatum, tage, easterEggAktiv, setEasterEggAktiv }) {
     // Der Explorer besitzt das ausgewählte Datum; der Kalender zeigt und verändert es.
     return (

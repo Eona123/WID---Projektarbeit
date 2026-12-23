@@ -2,6 +2,10 @@ import { VegaChart } from "./VegaChart.jsx";
 import { Typography } from "@mui/material";
 
 // Zeigt die Passantenzahlen pro Stunde für einen Standort und Tag.
+/**
+ * Zeigt Stundenwerte und Tagestotale für den ausgewählten Standort und Tag.
+ * @param {object} props Backend-Stundenwerte und ein möglicher Anfragefehler.
+ */
 export function ExplorerHistogramm({ tagesdaten, fehler }) {
     // Backend hat schon gefiltert nach dem ausgewählten Datum und dem Standort 
     // Fehler anzeigen, falls das Backend nicht erreichbar ist.

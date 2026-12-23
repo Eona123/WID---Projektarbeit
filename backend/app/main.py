@@ -66,7 +66,15 @@ def zonen_tagesgang(daytype: Tagestyp = "Samstag"):
 
 @app.get("/api/explorer/tagesdaten")
 def tages_abfrage(location_id: int, datum: date):
-    """Liefert die Stundenmessungen für einen Standort und einen Tag."""
+    """Liefert die Stundenmessungen für einen Standort und einen Tag.
+
+    Args:
+        location_id: ID des gewählten Messstandorts.
+        datum: Gewählter Tag in Zürcher Lokalzeit (JJJJ-MM-TT).
+
+    Returns:
+        JSON-Liste mit Stunde, total, erwachsene, kinder und wetter; ohne Treffer leer.
+    """
     # Nach dem im Explorer gewählten Standort und Datum filtern.
     # FastAPI wandelt das Datum in ein date-Objekt um; die DataFrame-Spalte enthält Text.
     auswahl = df[
@@ -82,7 +90,14 @@ def tages_abfrage(location_id: int, datum: date):
 
 @app.get("/api/explorer/tagessummen")
 def tagessummen(datum: date):
-    """Liefert die Passantensumme pro Standort für einen Tag."""
+    """Liefert die Passantensumme pro Standort für einen Tag.
+
+    Args:
+        datum: Gewählter Tag in Zürcher Lokalzeit (JJJJ-MM-TT).
+
+    Returns:
+        JSON-Liste mit Standort-ID, Standortname und Summe der Stundenwerte.
+    """
 
     # Messungen für das ausgewählte Datum auswählen
     auswahl = df[df["datum"] == str(datum)]
@@ -97,7 +112,11 @@ def tagessummen(datum: date):
 
 @app.get("/api/explorer/kalenderspanne")
 def messtage():
-    """Liefert alle Tage, an denen Messdaten vorhanden sind."""
+    """Liefert die Tage mit vorhandenen, aufbereiteten Messdaten.
+
+    Returns:
+        Aufsteigend sortierte Liste eindeutiger Tage als Zeichenketten (JJJJ-MM-TT).
+    """
 
     # Leere Werte entfernen und jeden vorhandenen Tag nur einmal zurückgeben.
     tage = df["datum"].dropna().unique().tolist()
