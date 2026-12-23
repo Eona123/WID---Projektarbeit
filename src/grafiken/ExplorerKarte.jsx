@@ -1,7 +1,6 @@
 import { geoJSON } from "leaflet"; // Bestimmt den Kartenausschnitt aus den Umrissen der Messgebiete.
 import { GeoJSON, MapContainer, ScaleControl, TileLayer, ZoomControl } from "react-leaflet"; // Liefert die React-Komponenten für Karte, Flächen und Kartenbedienung.
 import messflaechen from "../assets/hystreet_locations.json"; // Importiert die vier Messgebiete direkt aus der lokalen Datei.
-import dayjs from "dayjs";
 import { messgebietStil } from "../utils/kartenStil.js";
 
 
@@ -70,7 +69,7 @@ export function ExplorerKarte({ datum, setStandortID, tagessummen, fehler }) {
                             data={messflaechen}
                             style={messgebietStil}
                             onEachFeature={(feature, layer) =>
-                                zeigeInfo(feature, layer, datum, tagessummen, setStandortID, fehler)
+                                zeigeInfo(feature, layer, tagessummen, setStandortID, fehler)
                             }
                         />{/* Zeichnet die vier Umrisse aus dem GeoJSON. */}
                         <ZoomControl position="bottomleft" />{/* Platziert die Plus- und Minustasten unten rechts. */}                       

@@ -1,4 +1,3 @@
-import dayjs from "dayjs";
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -16,9 +15,7 @@ function TagMitPunkt(props) {
     } = props;
 
     // Gibt es mindestens eine Messung an diesem Tag?
-    const hatMessung = messdaten.some((messung) =>
-        dayjs(messung.timestamp).isSame(day, "day")
-    );
+    const hatMessung = messdaten.includes(day.format("YYYY-MM-DD"));
 
     return (
         <Badge
@@ -44,12 +41,12 @@ function TagMitPunkt(props) {
 }
 
 
-export function ExplorerKalender({ datum, setDatum, startDatum, aeltestesDatum, sortierteMessdaten, easterEggAktiv, setEasterEggAktiv }) {
+export function ExplorerKalender({ datum, setDatum, startDatum, aeltestesDatum, tage, easterEggAktiv, setEasterEggAktiv }) {
     return (
         <div className="explorer-kalenderrahmen">
             <LocalizationProvider dateAdapter={AdapterDayjs}>
                     <DateCalendar
-                        defaultValue={startDatum}
+                        value={datum}
                         maxDate={startDatum}
                         minDate={aeltestesDatum}
                         slots={{
@@ -57,7 +54,7 @@ export function ExplorerKalender({ datum, setDatum, startDatum, aeltestesDatum, 
                         }}
                         slotProps={{
                             day: {
-                                messdaten: sortierteMessdaten,
+                                messdaten: tage,
                                 easterEggAktiv: easterEggAktiv,
                             },
                         }}
