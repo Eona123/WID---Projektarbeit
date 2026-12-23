@@ -10,6 +10,7 @@ import pandas as pd
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
+import datetime as date
 
 from .data_loader import lade_daten
 
@@ -73,3 +74,18 @@ def tagesgang_vergleich(groupby: Literal["Standort", "Zone", "Wetter", "Tagestyp
         lang = pd.DataFrame({"stunde": df.stunde, "serie": df[spalte], "value": df.total})
     t = lang.groupby(["serie", "stunde"]).value.agg(passanten="mean", n="count").round().reset_index()
     return antwort(t.rename(columns={"stunde": "h"}))
+
+
+@app.get("/api/explorer/tagesdaten")
+def tages_abfrage(location_id: int, datum: date):
+    "Wandelt ausgewählte DataFrame in eine JSON-Antwort um"
+    auswahl = df[
+        ( df["location_id"] == location_id)
+        & (df ["datum"] == str(datum))
+        ]
+    ergebnis = auswahl[
+            ["stunde", "total", "erwachsene", "kinder"]
+        ]
+
+    return antwort(ergebnis)
+    

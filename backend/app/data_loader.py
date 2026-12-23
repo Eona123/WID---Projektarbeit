@@ -42,12 +42,15 @@ def lade_daten():
     lokal = pd.to_datetime(roh.timestamp).dt.tz_convert("Europe/Zurich")  # timestamp ist UTC
     df = pd.DataFrame({
         "standort": roh.location_name,
+        "location_id": roh.location_id,
         "L": roh.location_name.str.extract(r"Bahnhofstrasse \((.+)\)")[0],  # Nord/Mitte/Süd, sonst leer
         "datum": lokal.dt.strftime("%Y-%m-%d"),
         "stunde": lokal.dt.hour,
         "monat": lokal.dt.month,
         "wetter": roh.weather_condition.map(WETTER).fillna("andere (Nebel, Wind)"),
         "total": roh.pedestrians_count,
+        "erwachsene": roh.adult_pedestrians_count,
+        "kinder": roh.child_pedestrians_count,
     })
 
     # Tagestyp
